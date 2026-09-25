@@ -19,6 +19,8 @@
 #define BOARD_ESP8266_WIFI    6   // Wemos D1 mini / NodeMCU (ESP8266)         (WiFi)
 #define BOARD_OLIMEX_POE      7   // Olimex ESP32-POE / ESP32-POE-ISO          (Ethernet + PoE 802.3af, WiFi fallback)
 #define BOARD_LILYGO_POE      8   // LilyGO T-Internet-POE                     (Ethernet + PoE 802.3af, WiFi fallback)
+#define BOARD_ESP32_P4        9   // ESP32-P4 Function-EV / P4 dev module      (Ethernet on-chip EMAC, WiFi via C6 co-processor)
+#define BOARD_ESP32_P4_POE   10   // Waveshare ESP32-P4-POE-ETH                (Ethernet + PoE 802.3af, WiFi via C6 co-processor)
 
 // #define SONOR_BOARD BOARD_NANO_ENC28J60
 // #define SONOR_BOARD BOARD_NANO_W5500
@@ -28,9 +30,13 @@
 // #define SONOR_BOARD BOARD_ESP8266_WIFI
 // #define SONOR_BOARD BOARD_OLIMEX_POE
 // #define SONOR_BOARD BOARD_LILYGO_POE
+// #define SONOR_BOARD BOARD_ESP32_P4
+// #define SONOR_BOARD BOARD_ESP32_P4_POE
 
 #ifndef SONOR_BOARD
-  #if defined(ESP32)
+  #if defined(CONFIG_IDF_TARGET_ESP32P4)
+    #define SONOR_BOARD BOARD_ESP32_P4
+  #elif defined(ESP32)
     #define SONOR_BOARD BOARD_ESP32_WIFI
   #elif defined(ESP8266)
     #define SONOR_BOARD BOARD_ESP8266_WIFI
@@ -87,6 +93,12 @@
   #define LED_PIN      -1
   // Olimex: LAN8710 addr 0, MDC 23, MDIO 18, power 12, clock out on GPIO17
   // LilyGO: LAN8720 addr 0, MDC 23, MDIO 18, power 5,  clock out on GPIO17  (SD card on 2/13/14/15 — untouched)
+
+#elif SONOR_BOARD == BOARD_ESP32_P4 || SONOR_BOARD == BOARD_ESP32_P4_POE
+  #define DMX_TX_PIN   23   // same header pair as the Sonor C-Bus P4 build (TX 23 / 22) → MAX3485 DI
+  #define DMX_DE_PIN   22   // → MAX3485 DE+RE
+  #define LED_PIN      -1
+  // Ethernet: on-chip EMAC + the board's default RMII PHY (ETH_PHY_* from the core's variant) — ETH.begin() with no args
 
 #elif SONOR_BOARD == BOARD_ESP8266_WIFI
   #define DMX_DE_PIN   5    // D1 (GPIO5) → MAX485 DE+RE

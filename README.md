@@ -20,6 +20,8 @@ notes are on the same page.
 | 6 | Wemos D1 mini / NodeMCU (**ESP8266**) | WiFi | D4 (GPIO2) | D1 (GPIO5) | — | Hotspot for first-time setup. |
 | 7 | **Olimex ESP32-POE / POE-ISO** | PoE Ethernet, WiFi fallback | GPIO33 | GPIO32 | — | 802.3af from the switch. LAN8710 addr 0, power 12, clock out GPIO17. Use a 3.3 V MAX3485. |
 | 8 | **LilyGO T-Internet-POE** | PoE Ethernet, WiFi fallback | GPIO33 | GPIO32 | — | 802.3af from the switch. LAN8720 addr 0, power 5, clock out GPIO17. Use a 3.3 V MAX3485. |
+| 9 | **ESP32-P4 Function-EV** (P4 dev module) | Ethernet (on-chip EMAC), WiFi via C6 | GPIO23 | GPIO22 | — | Same pins as the Sonor C-Bus P4 build. Core 3.1+. `no_fs` partitions (2 MB OTA slots). Use a 3.3 V MAX3485. |
+| 10 | **Waveshare ESP32-P4-POE-ETH** | PoE Ethernet, WiFi via C6 | GPIO23 | GPIO22 | — | 802.3af on board. Same firmware layout as 9. |
 
 All boards: MAX485 VCC → 5 V (MAX3485 → 3V3 on the PoE boards), GND → GND, A → XLR pin 3, B → XLR pin 2, GND → XLR pin 1. DE and RE tied together.
 
@@ -64,7 +66,7 @@ web/node-page.html          the on-node web page template → build.sh generates
 web/schematic.js            SVG wiring schematic renderer, shared by the Pages site and the on-node page
 firmware/<board>/           prebuilt binaries + esp-web-tools manifests (output of build.sh)
 web/avrgirl-arduino.js      browser-side AVR flasher (Web Serial, STK500v1)
-build.sh                    compiles all 8 variants with arduino-cli into firmware/
+build.sh                    compiles all 10 variants with arduino-cli into firmware/
 sonor-artnet-node/          the Arduino sketch
   sonor-artnet-node.ino       thin entry: picks avr_node.h or esp_node.h
   config.h                    board selection, factory defaults, pin maps
@@ -83,7 +85,7 @@ defaults (1 on AVR, 3 on ESP32, 6 on ESP8266) — uncomment the matching `#defin
 package. Do **not** install EthernetENC from Library Manager alongside this: the bundled copy carries a
 one-line patch the stock library needs to link with DMXSerial.
 
-Command line: `bash build.sh` (or `bash build.sh 3` for one board) regenerates `firmware/` for all eight variants.
+Command line: `bash build.sh` (or `bash build.sh 3` for one board) regenerates `firmware/` for all ten variants.
 
 ## Prebuilt hex / bin without the browser
 
@@ -107,4 +109,4 @@ esptool.py --chip esp8266 --port /dev/cu.usbserial-XXXX write_flash 0x0 firmware
 
 EthernetENC 2.0.5 (Juraj Andrassy — patched: stray `serialPrint()` removed, `UIP_CONF_MAX_CONNECTIONS` 4→1,
 `UIP_UDP_BACKLOG` 2→4), Arduino Ethernet 2.0.2, DMXSerial 1.5.3 (Matthias Hertel), avrgirl-arduino 5.0.1
-(Suz Hinton, browser build), ESP Web Tools (ESPHome, loaded from unpkg at runtime).
+(Suz Hinton, browser build), ESP Web Tools (ESPHome, loaded from unpkg at runtime — v10+ knows the ESP32-P4 chip family).

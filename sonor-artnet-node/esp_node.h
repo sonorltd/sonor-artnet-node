@@ -11,7 +11,10 @@
   #include <ESPmDNS.h>
   #include "driver/uart.h"
   #include <Update.h>
-  #if SONOR_BOARD == BOARD_ESP32_W5500 || SONOR_BOARD == BOARD_WT32_ETH01 || SONOR_BOARD == BOARD_OLIMEX_POE || SONOR_BOARD == BOARD_LILYGO_POE
+  #if SONOR_BOARD == BOARD_ESP32_P4 || SONOR_BOARD == BOARD_ESP32_P4_POE
+    #define HAS_ETH 1
+    #include <ETH.h>          // P4: board-default PHY defines come from the core variant; ETH.begin() takes no args
+  #elif SONOR_BOARD == BOARD_ESP32_W5500 || SONOR_BOARD == BOARD_WT32_ETH01 || SONOR_BOARD == BOARD_OLIMEX_POE || SONOR_BOARD == BOARD_LILYGO_POE
     #define HAS_ETH 1
     #undef ETH_PHY_TYPE
     #undef ETH_PHY_ADDR
@@ -241,6 +244,16 @@ static void handleArtnet() {
   #define BOARD_ID   "lilygo-t-internet-poe"
   #define WIRESPEC "{\"name\":\"LilyGO T-Internet-POE\",\"power\":\"3V3\",\"max3485\":true,\"mcu\":{\"title\":\"T-Internet-POE\",\"pins\":[[\"3V3\",\"3V3\"],[\"GND\",\"GND\"],[\"GPIO33\",\"DI\"],[\"GPIO32\",\"DE\"]]},\"modules\":[]}"
   #define WIRING "3V3 -> MAX3485 VCC   GND -> GND + XLR pin 1\nGPIO33 -> DI    GPIO32 -> DE+RE (tied)\nA -> XLR pin 3 (Data+)   B -> XLR pin 2 (Data-)\nPowered by PoE (802.3af). Flash via the LilyGO downloader."
+#elif SONOR_BOARD == BOARD_ESP32_P4
+  #define BOARD_NAME "ESP32-P4 Function-EV (Ethernet, WiFi via C6)"
+  #define BOARD_ID   "esp32-p4"
+  #define WIRESPEC "{\"name\":\"ESP32-P4\",\"power\":\"3V3\",\"max3485\":true,\"mcu\":{\"title\":\"ESP32-P4 Function-EV\",\"pins\":[[\"3V3\",\"3V3\"],[\"GND\",\"GND\"],[\"GPIO23\",\"DI\"],[\"GPIO22\",\"DE\"]]},\"modules\":[]}"
+  #define WIRING "3V3 -> MAX3485 VCC   GND -> GND + XLR pin 1\nGPIO23 -> DI    GPIO22 -> DE+RE (tied)\nA -> XLR pin 3 (Data+)   B -> XLR pin 2 (Data-)\nRJ45 on board (on-chip EMAC). USB-C for flashing."
+#elif SONOR_BOARD == BOARD_ESP32_P4_POE
+  #define BOARD_NAME "Waveshare ESP32-P4-POE-ETH (PoE Ethernet, WiFi via C6)"
+  #define BOARD_ID   "esp32-p4-poe"
+  #define WIRESPEC "{\"name\":\"ESP32-P4-POE-ETH\",\"power\":\"3V3\",\"max3485\":true,\"mcu\":{\"title\":\"ESP32-P4-POE-ETH\",\"pins\":[[\"3V3\",\"3V3\"],[\"GND\",\"GND\"],[\"GPIO23\",\"DI\"],[\"GPIO22\",\"DE\"]]},\"modules\":[]}"
+  #define WIRING "3V3 -> MAX3485 VCC   GND -> GND + XLR pin 1\nGPIO23 -> DI    GPIO22 -> DE+RE (tied)\nA -> XLR pin 3 (Data+)   B -> XLR pin 2 (Data-)\nPowered by PoE (802.3af). USB-C for flashing."
 #else
   #define BOARD_NAME "ESP8266 (WiFi)"
   #define BOARD_ID   "esp8266-wifi"

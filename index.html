@@ -169,6 +169,7 @@
   <tr><td>Nano + ENC28J60</td><td>1</td><td>Ethernet</td><td>Flash 94% full, 650 bytes of RAM headroom. It's at its ceiling — no further features, no OTA (USB re-flash only).</td></tr>
   <tr><td>Nano + W5500</td><td>1</td><td>Ethernet</td><td>Hardware TCP/IP chip, more headroom than the ENC28J60. Also works with W5100 shields.</td></tr>
   <tr><td>ESP32 (any)</td><td>1 today</td><td>WiFi / Ethernet</td><td>OTA from the node's own page. Room for 2 universes on 2 UARTs — on the IDEAS list. mDNS: <code>sonor-node-xxxx.local</code>.</td></tr>
+  <tr><td>ESP32-P4 (Function-EV / Waveshare PoE)</td><td>1 today</td><td>Ethernet (PoE on Waveshare)</td><td>On-chip EMAC, 2 MB OTA slots. WiFi via the on-board C6 co-processor (needs the core's esp-hosted support — treat as fallback only). Same DMX pins as the C-Bus P4 build.</td></tr>
   <tr><td>Olimex ESP32-POE / LilyGO T-Internet-POE</td><td>1 today</td><td>PoE Ethernet</td><td>Powered by the switch. Use a 3.3 V MAX3485 from 3V3 (or MAX485 from 5 V where the board has it).</td></tr>
   <tr><td>ESP8266</td><td>1</td><td>WiFi</td><td>OTA from the node's own page. Only a TX-only second UART (D4), so no RDM. Fine as a WiFi node.</td></tr>
 </table>
@@ -263,6 +264,20 @@ const BOARDS = [
    wireNotes:`<p>Runs off PoE. Use a <b>MAX3485</b> (3.3 V) module from 3V3, or a MAX485 from the header's 5 V pin. GPIO32/33 are free on the header (the SD slot uses 2/13/14/15 — untouched). Flash by clipping the LilyGO downloader onto the header; hold its BOOT if it doesn't auto-enter download mode.</p>`,
    ide:`Boards Manager: <b>esp32</b> 3.x. Board <b>ESP32 Dev Module</b>. In <code>config.h</code> uncomment <code>#define SONOR_BOARD BOARD_LILYGO_POE</code>.`,
    setup:'ethwifi' },
+ { id:'esp32-p4', name:'ESP32-P4 Function-EV — Ethernet', tags:['eth','wifi','web'],
+   blurb:'Espressif\'s big dual-core P4 with Ethernet on the chip (RJ45 on the board). Same target and pins as the Sonor C-Bus P4 build, so one dev board covers both. WiFi rides the on-board C6.',
+   mcu:{title:'ESP32-P4 Function-EV', pins:[['3V3','3V3'],['GND','GND'],['GPIO23','DI'],['GPIO22','DE']]},
+   modules:[], led:false, power:'3V3', max3485:true,
+   wireNotes:`<p>3.3 V logic — use a <b>MAX3485</b> from 3V3. GPIO23 / 22 are the same header pair the C-Bus firmware uses for its serial, so a Sonor P4 carrier wires the same either way. Ethernet needs nothing from you: the core's board profile knows the PHY. Flash over the USB-C (the <i>USB</i> port, not the UART one) — hold BOOT if it doesn't auto-enter download mode.</p>`,
+   ide:`Boards Manager: <b>esp32</b> 3.x (P4 needs core 3.1+). Board <b>ESP32P4 Dev Module</b>, Partition Scheme <b>No FS (2MB APP x2)</b>. Board 9 is the P4 default — no edit to <code>config.h</code> needed.`,
+   setup:'ethwifi' },
+ { id:'esp32-p4-poe', name:'Waveshare ESP32-P4-POE-ETH — PoE Ethernet', tags:['eth','poe','wifi','web'],
+   blurb:'ESP32-P4 with an RJ45 and 802.3af PoE on the board. The most capable PoE option here.',
+   mcu:{title:'ESP32-P4-POE-ETH', pins:[['3V3','3V3'],['GND','GND'],['GPIO23','DI'],['GPIO22','DE']]},
+   modules:[], led:false, power:'3V3', max3485:true,
+   wireNotes:`<p>Runs off PoE. <b>MAX3485</b> from 3V3, DMX on GPIO23 / 22 (same as the Function-EV build). Flash over USB-C; hold BOOT if needed. Check the GPIO23/22 pads aren't claimed by an expansion you've fitted (camera / display headers use other pins, but check the Waveshare pinout for your revision).</p>`,
+   ide:`Boards Manager: <b>esp32</b> 3.x. Board <b>Waveshare ESP32-P4-POE-ETH</b>, Partition Scheme <b>No FS (2MB APP x2)</b>. In <code>config.h</code> uncomment <code>#define SONOR_BOARD BOARD_ESP32_P4_POE</code>.`,
+   setup:'ethwifi' },
  { id:'esp8266-wifi', name:'Wemos D1 mini / NodeMCU (ESP8266) — WiFi', tags:['wifi','web'],
    blurb:'The £2 WiFi board. Perfectly good for a single wireless universe.',
    mcu:{title:'D1 mini / NodeMCU', pins:[['5V','5V'],['GND','GND'],['D4 (GPIO2, TX1)','DI'],['D1 (GPIO5)','DE']]},
@@ -289,6 +304,8 @@ const PARTS = {
   usbserial:   { name:'USB-serial adapter, CP2102 or CH340, 3.3 V logic (flashing the WT32-ETH01)', price:4, amzq:AMZ('cp2102 usb to ttl serial adapter 3.3v'), aliq:ALI('cp2102 usb ttl adapter') },
   olimexpoe:   { name:'Olimex ESP32-POE-ISO (isolated; plain ESP32-POE is ~£5 less)', price:28, amz:'https://www.amazon.co.uk/dp/B08NWLHH8V', amzq:AMZ('olimex esp32-poe-iso'), ali:'https://www.aliexpress.com/item/4000188817036.html', aliq:ALI('olimex esp32 poe iso'), extra:'<a href="https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/open-source-hardware">Olimex direct</a> is usually cheapest.' },
   lilygopoe:   { name:'LilyGO T-Internet-POE (with downloader board)', price:22, amz:'https://www.amazon.co.uk/dp/B0BHYWB34W', amzq:AMZ('lilygo t-internet-poe'), ali:'https://www.aliexpress.com/item/4001122992446.html', aliq:ALI('lilygo t-internet-poe'), extra:'Get the "downloader suit" variant — the plain one has no USB.' },
+  esp32p4:     { name:'ESP32-P4 Function-EV board (Espressif dev kit, RJ45 + C6 WiFi on board)', price:45, amzq:AMZ('ESP32-P4 Function EV board'), ali:'https://www.aliexpress.com/w/wholesale-esp32-p4-function-ev-board.html', aliq:ALI('esp32-p4 function ev board'), extra:'Also sold as "ESP32-P4-Function-EV-Board". Mouser/DigiKey stock it too.' },
+  esp32p4poe:  { name:'Waveshare ESP32-P4-POE-ETH (PoE, RJ45, C6 WiFi)', price:38, amzq:AMZ('Waveshare ESP32-P4 POE ETH'), aliq:ALI('waveshare esp32-p4 poe eth'), extra:'Waveshare direct is usually cheapest.' },
   d1mini:      { name:'Wemos D1 mini (ESP8266, CH340)', price:4, amzq:AMZ('wemos d1 mini esp8266'), ali:'https://www.aliexpress.com/item/32651747570.html', aliq:ALI('wemos d1 mini') },
   max485:      { name:'MAX485 TTL→RS-485 module, 5 V (pack of 5)', price:5, amz:'https://www.amazon.co.uk/dp/B07DK4QG6H', amzq:AMZ('max485 module ttl rs485'), ali:'https://www.aliexpress.com/item/1005005737922222.html', aliq:ALI('max485 module') },
   max3485:     { name:'MAX3485 TTL→RS-485 module, 3.3 V', price:3, amzq:AMZ('max3485 module ttl rs485 3.3v'), aliq:ALI('max3485 module 3.3v') },
@@ -307,6 +324,8 @@ const BOM = {
   'wt32-eth01':           ['wt32','usbserial','max485','xlr','dupont','box','psu'],
   'olimex-esp32-poe':     ['olimexpoe','max3485','xlr','dupont','box'],
   'lilygo-t-internet-poe':['lilygopoe','max3485','xlr','dupont','box'],
+  'esp32-p4':             ['esp32p4','max3485','xlr','dupont','box','psu'],
+  'esp32-p4-poe':         ['esp32p4poe','max3485','xlr','dupont','box'],
   'esp8266-wifi':         ['d1mini','max485','xlr','dupont','box','psu'],
 };
 function renderParts(b) {

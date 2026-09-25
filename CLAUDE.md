@@ -1,7 +1,7 @@
 # STUDIO - ArtNet Node (v0.3.2)
 
 > Current version: 0.3.2 · Repo: `sonor-artnet-node` · Pages: https://sonorltd.github.io/sonor-artnet-node/ (board picker, browser flashing, wiring schematics).
-> Type: side-project / firmware (STUDIO class). Eight board variants (incl. two PoE) → one universe of DMX out. Enttec ODE stand-in.
+> Type: side-project / firmware (STUDIO class). Ten board variants (incl. three PoE and two ESP32-P4) → one universe of DMX out. Enttec ODE stand-in.
 
 Art-Net → DMX512 node: ArtPoll/ArtPollReply discovery, ArtDmx on UDP 6454, MAX485 line driver, self-hosted config
 page (Net/Sub-Net/Universe, DHCP/static, WiFi creds), settings in EEPROM. **Read `README.md` first.**
@@ -11,14 +11,14 @@ page (Net/Sub-Net/Universe, DHCP/static, WiFi creds), settings in EEPROM. **Read
   Registered in `workspace-apps.tsv` as `type=side-project, isolation=island-ok`.
 
 ## Layout
-- `sonor-artnet-node/` — the sketch. `config.h` = board select (`SONOR_BOARD` 1–8; 7 = Olimex ESP32-POE, 8 = LilyGO T-Internet-POE, both LAN8720-class with clock out on GPIO17, DMX on 33/32), factory defaults, pin maps.
+- `sonor-artnet-node/` — the sketch. `config.h` = board select (`SONOR_BOARD` 1–10; 9 = ESP32-P4 Function-EV (`esp32:esp32:esp32p4`), 10 = Waveshare ESP32-P4-POE-ETH (`waveshare_p4_poe_eth`) — both on-chip EMAC with the core variant's PHY defines, `ETH.begin()` no-args, DMX TX 23 / DE 22 to match APP - C-Bus's P4 build, `PartitionScheme=no_fs` = 2 MB OTA slots, bootloader at 0x2000 (build.sh sets the manifest offset per chip family); 7 = Olimex ESP32-POE, 8 = LilyGO T-Internet-POE, both LAN8720-class with clock out on GPIO17, DMX on 33/32), factory defaults, pin maps.
   `avr_node.h` = ATmega328P build (byte-counted; ENC28J60 variant is 93 % flash). `esp_node.h` = ESP32/ESP8266 build.
 - `sonor-artnet-node/src/` — vendored libs. **Every .cpp/.c under src/ is guarded** with `#include "…/config.h"` +
   `#if SONOR_BOARD == …` because the IDE compiles all of src/ for every target. `src/Ethernet/utility/w5100.cpp`
   includes `"../Ethernet.h"` (relative) so a globally installed Ethernet lib is never pulled in.
   EthernetENC patch: stray `serialPrint()` removed from `Ethernet.cpp` (dragged in HardwareSerial → clashed with
   DMXSerial's USART vectors); `UIP_CONF_MAX_CONNECTIONS` 4→1, `UIP_UDP_BACKLOG` 2→4.
-- `build.sh` — arduino-cli, all eight variants → `firmware/<board>/` (hex for AVR; bootloader/partitions/boot_app0/firmware + `manifest.json` for ESP32; firmware + manifest for ESP8266). `firmware/VERSION` is read by the page.
+- `build.sh` — arduino-cli, all ten variants → `firmware/<board>/` (hex for AVR; bootloader/partitions/boot_app0/firmware + `manifest.json` for ESP32; firmware + manifest for ESP8266). `firmware/VERSION` is read by the page.
 - **Theme**: Sonor luxury theme lifted from APP - Lighting Design (bg #090807/#171410/#221e17, cream #F4F1EC, gold #ad9978/#c8b48e, amber #f5d05c, DM Sans; Gilroy deliberately NOT shipped — licensed font, keep it off a public repo). Logo = the house mark from `data/sonor-header.js` WORDMARK_SVG paths 1–3, inline SVG; `web/favicon.svg` gold variant.
 - `web/schematic.js` — `drawSchematic(board) → SVG string` + the `NET` colour map. Shared: the Pages site loads it as a script; `build.sh` inlines it into the on-node page at the `/*SCHEMATIC_JS*/` marker, and the preview tab does the same in JS. Per-board specs for the firmware are the `WIRESPEC` JSON strings in `esp_node.h` (same shape as `BOARDS[]` entries: name/power/max3485/mcu/modules) — keep the two in step.
 - `web/node-page.html` — the ONE source for the on-node page (ESP builds; SVG schematic + text pin list): `build.sh` turns it into `sonor-artnet-node/esp_page.h` (PROGMEM raw string, tokens `%NET%` etc. filled in `esp_node.h`), and the Pages site's *Node web page preview* tab fetches it and fills sample values into an iframe. Edit the template, run `build.sh`, commit both. AVR page is a separate, byte-counted string in `avr_node.h` (text wordmark, same palette, no SVG — flash is at 94 %).

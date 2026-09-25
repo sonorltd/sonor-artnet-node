@@ -25,6 +25,8 @@ BOARDS=(
   "6|esp8266-wifi|esp8266:esp8266:d1_mini|ESP8266"
   "7|olimex-esp32-poe|esp32:esp32:esp32-poe:PartitionScheme=min_spiffs|ESP32"
   "8|lilygo-t-internet-poe|esp32:esp32:esp32:PartitionScheme=min_spiffs|ESP32"
+  "9|esp32-p4|esp32:esp32:esp32p4:PartitionScheme=no_fs|ESP32-P4"
+  "10|esp32-p4-poe|esp32:esp32:waveshare_p4_poe_eth:PartitionScheme=no_fs|ESP32-P4"
 )
 ONLY="${1:-}"
 
@@ -51,7 +53,8 @@ for row in "${BOARDS[@]}"; do
   rm -f "$OUT/$dir"/*
   if [[ -z "$chip" ]]; then
     cp "$tmp/sonor-artnet-node.ino.hex" "$OUT/$dir/sonor-artnet-node.hex"
-  elif [[ "$chip" == "ESP32" ]]; then
+  elif [[ "$chip" == "ESP32" || "$chip" == "ESP32-P4" ]]; then
+    boot_off=4096; [[ "$chip" == "ESP32-P4" ]] && boot_off=8192      # P4 bootloader lives at 0x2000
     cp "$tmp/sonor-artnet-node.ino.bootloader.bin" "$OUT/$dir/bootloader.bin"
     cp "$tmp/sonor-artnet-node.ino.partitions.bin" "$OUT/$dir/partitions.bin"
     cp "$BOOT_APP0"                                  "$OUT/$dir/boot_app0.bin"
@@ -62,9 +65,9 @@ for row in "${BOARDS[@]}"; do
   "version": "$FW",
   "new_install_prompt_erase": true,
   "builds": [
-    { "chipFamily": "ESP32",
+    { "chipFamily": "$chip",
       "parts": [
-        { "path": "bootloader.bin", "offset": 4096 },
+        { "path": "bootloader.bin", "offset": $boot_off },
         { "path": "partitions.bin", "offset": 32768 },
         { "path": "boot_app0.bin",  "offset": 57344 },
         { "path": "firmware.bin",   "offset": 65536 }
