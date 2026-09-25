@@ -26,6 +26,9 @@ pre{background:var(--bg3);border:1px solid var(--brd2);border-radius:8px;padding
 .ok{background:rgba(127,201,138,.1);border:1px solid rgba(90,173,96,.35);color:#7fc98a;padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:13.5px}
 .bad{background:rgba(224,160,90,.1);border:1px solid rgba(212,136,58,.35);color:#e0a05a;padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:13.5px}
 svg{max-width:100%;height:auto;display:block}.schem{background:#0d0b07;border:1px solid var(--brd2);border-radius:10px;padding:6px;margin-bottom:10px}
+.fwrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px}
+.bar{height:6px;background:var(--bg0);border-radius:3px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--amb));transition:width .2s}
+code{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;color:var(--gold2)}
 .foot{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:18px}
 .foot a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(173,153,120,.35)}
 </style></head><body>
@@ -53,12 +56,53 @@ Art-Net   : port 6454, Net %NET% / Sub-Net %SUB% / Universe %UNI%
 Frames    : %FRAMES% received
 DMX out   : 512 ch continuous, ~40 Hz</pre></div>
 <div class=panel><div class=ptt>Wiring</div><div class=schem id=schem></div><pre>%WIRING%</pre></div>
-<div class=panel><div class=ptt>Flashing</div><pre>Browser (no software) or Arduino IDE:
-https://sonorltd.github.io/sonor-artnet-node/
-Factory reset: set Net=127 Sub=15 Univ=15 and Save.</pre></div>
+<div class=panel id=fwp><div class=ptt>Firmware</div>
+<div class=fwrow><div><b>Installed</b> v%FW% <span class=k>&middot; %BOARDID%</span></div><div id=fwlatest class=k>Checking sonorltd.github.io&hellip;</div></div>
+<div class=btns style="margin-top:12px">
+<button type=button id=btnCheck class=g onclick="fwCheck()">Check for update</button>
+<button type=button id=btnOta onclick="fwUpdate()" disabled>Update from SONOR site</button>
+<label class=g style="padding:13px 20px;border:1px solid rgba(173,153,120,.42);border-radius:2px;font-size:11.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--gold2);cursor:pointer">Upload .bin<input type=file id=binfile accept=.bin style="display:none" onchange="fwUpload(this.files[0])"></label>
+</div>
+<div class=bar><i id=fwbar></i></div><div id=fwlog class=hint></div>
+<div class=hint>Updates come from <a href="https://sonorltd.github.io/sonor-artnet-node/#%BOARDID%" target=_blank rel=noopener>sonorltd.github.io/sonor-artnet-node</a> &mdash; docs, wiring, the flash-over-USB fallback and every board's firmware. Your browser fetches the new <code>firmware.bin</code> from there and hands it to the node, so the node needs no internet of its own. Takes ~20 s; DMX keeps running until the restart. Factory reset: Net=127 Sub=15 Univ=15 + Save.</div></div>
 <div class=foot>Answers ArtPoll as "SONOR Node". Accepts ArtDmx by broadcast or unicast. Holds the last look if the source stops.
 Source: <a href="https://github.com/sonorltd/sonor-artnet-node">github.com/sonorltd/sonor-artnet-node</a></div>
 </div>
 <script>/*SCHEMATIC_JS*/</script>
 <script>try{document.getElementById('schem').innerHTML=drawSchematic(%WIRESPEC%);}catch(e){}</script>
+<script>
+const SITE='https://sonorltd.github.io/sonor-artnet-node/', BOARD='%BOARDID%', FW='%FW%';
+let latest=null;
+const $=id=>document.getElementById(id), say=m=>{$('fwlog').textContent=m;};
+function newer(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false;}return false;}
+async function fwCheck(){
+  $('fwlatest').textContent='Checking sonorltd.github.io\u2026'; $('btnOta').disabled=true;
+  try{const t=await(await fetch(SITE+'firmware/VERSION',{cache:'no-store'})).text(); latest=(/version\s+(\S+)/.exec(t)||[])[1];
+    if(!latest)throw 0;
+    if(newer(latest,FW)){$('fwlatest').innerHTML='<b style="color:var(--amb)">v'+latest+' available</b>'; $('btnOta').disabled=false;}
+    else $('fwlatest').textContent='Up to date (latest v'+latest+')';
+  }catch(e){$('fwlatest').textContent='Site not reachable from this device \u2014 use Upload .bin.';}
+}
+function post(blob,label){
+  return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('POST','/update');
+    x.upload.onprogress=e=>{if(e.lengthComputable){$('fwbar').style.width=(50+e.loaded/e.total*50)+'%';say(label+' \u2014 writing '+Math.round(e.loaded/1024)+' / '+Math.round(e.total/1024)+' KB');}};
+    x.onload=()=>x.status==200?res():rej(new Error(x.responseText||('HTTP '+x.status)));x.onerror=()=>rej(new Error('connection lost'));
+    const f=new FormData();f.append('firmware',blob,'firmware.bin');x.send(f);});
+}
+async function fwUpdate(){
+  $('btnOta').disabled=true;$('btnCheck').disabled=true;$('fwbar').style.width='5%';
+  try{say('Downloading v'+latest+' for '+BOARD+'\u2026');
+    const r=await fetch(SITE+'firmware/'+BOARD+'/firmware.bin',{cache:'no-store'}); if(!r.ok)throw new Error('download failed');
+    const b=await r.blob(); $('fwbar').style.width='50%';
+    await post(b,'v'+latest); done();
+  }catch(e){say('\u2717 '+e.message); $('fwbar').style.width='0';$('btnOta').disabled=false;$('btnCheck').disabled=false;}
+}
+async function fwUpload(f){
+  if(!f)return; if(!confirm('Flash '+f.name+' ('+Math.round(f.size/1024)+' KB) to this node?'))return;
+  $('btnOta').disabled=true;$('btnCheck').disabled=true;$('fwbar').style.width='50%';
+  try{await post(f,f.name);done();}catch(e){say('\u2717 '+e.message);$('fwbar').style.width='0';$('btnCheck').disabled=false;}
+}
+function done(){$('fwbar').style.width='100%';say('\u2713 Written. Node is restarting \u2014 this page reloads in 8 s.');setTimeout(()=>location.reload(),8000);}
+fwCheck();
+</script>
 </body></html>

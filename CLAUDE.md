@@ -1,6 +1,6 @@
-# STUDIO - ArtNet Node (v0.3.1)
+# STUDIO - ArtNet Node (v0.3.2)
 
-> Current version: 0.3.1 · Repo: `sonor-artnet-node` · Pages: https://sonorltd.github.io/sonor-artnet-node/ (board picker, browser flashing, wiring schematics).
+> Current version: 0.3.2 · Repo: `sonor-artnet-node` · Pages: https://sonorltd.github.io/sonor-artnet-node/ (board picker, browser flashing, wiring schematics).
 > Type: side-project / firmware (STUDIO class). Eight board variants (incl. two PoE) → one universe of DMX out. Enttec ODE stand-in.
 
 Art-Net → DMX512 node: ArtPoll/ArtPollReply discovery, ArtDmx on UDP 6454, MAX485 line driver, self-hosted config
@@ -27,6 +27,7 @@ page (Net/Sub-Net/Universe, DHCP/static, WiFi creds), settings in EEPROM. **Read
   `web/avrgirl-arduino.js` (Web Serial STK500v1; board `nano` = 57600 old bootloader, `nano (new bootloader)` = 115200,
   `uno`). ESP flashing = `<esp-web-install-button>` from unpkg esp-web-tools@10 + same-origin manifests.
 - `control4/` — **Control4 DriverWorks driver** (`sonor_artnet_dmx.c4z`, built by `control4/build-c4z.sh`). 16 `light_v2` fixture proxies (Dimmer / RGB / RGBW, per-slot DMX address + type properties) → ArtDmx over UDP 6454 unicast to the node, from the controller itself. Colour wheel + CCT come from `supports_color` on the light_v2 proxy (OS 3.3+), no eDIDIO/gateway needed. 25 Hz software fade engine, 2 s keep-alive frame, ArtPoll → Node Found/Lost events. `control4/test/harness.lua` stubs the C4 API (`lua5.3 test/harness.lua` from `control4/`) — run before every build; **not yet run in Composer** (UDP handshake in `OnConnectionStatusChanged` is the first thing to check).
+- **OTA** (ESP builds): `/update` (multipart POST → `Update` lib, `onUpdateUpload`/`onUpdateDone` in `esp_node.h`) + `/version` JSON. The node page's Firmware panel does the work client-side: fetch `SITE/firmware/VERSION`, compare to `%FW%`, fetch `SITE/firmware/%BOARDID%/firmware.bin`, XHR-POST it to `/update`. GitHub Pages sends `Access-Control-Allow-Origin: *`, and http→https fetches aren't mixed-content-blocked, so this works from a plain-http node page. `BOARD_ID` per board in `esp_node.h` MUST equal the `firmware/<dir>` name in `build.sh`. ESP32 builds use `PartitionScheme=min_spiffs` (1.9 MB app slots) — never publish an ESP32 bin > 1.28 MB or pre-0.3.2 nodes can't take it over OTA. AVR: no OTA, page links to the site.
 - Master Hub card: `sonor-master/index.html` `data-app-key="artnet-node"` → `../STUDIO - ArtNet Node/index.html`; hosted URL in appUrls.
 
 ## Rules

@@ -158,6 +158,7 @@
 <header class="lead"><div class="eyebrow">What the node serves</div><h1>Node web page</h1><div class="sub">This is the page the node itself hosts at <code>http://&lt;node-ip&gt;/</code> (ESP builds; the Nano builds serve a lighter version of the same). Sample values below — pick a board on the first tab and the wiring block follows it.</div></header>
 <div class="preview-wrap"><div class="preview-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="pvUrl">http://2.0.0.10/</span></div><iframe class="preview" id="pv" title="Node web page preview"></iframe></div>
 <p class="note">Universe changes apply live; IP / WiFi changes restart the node. Factory reset is Net 127 / Sub-Net 15 / Universe 15 + Save.</p>
+<p class="note"><b>Updating a node in the field (ESP boards):</b> open the node's page → <i>Firmware</i> → <b>Check for update</b> → <b>Update from SONOR site</b>. Your phone or laptop fetches <code>firmware/&lt;board&gt;/firmware.bin</code> from this site and posts it to the node's <code>/update</code>, so the node itself needs no internet — only the device you're browsing from. No site access (isolated lighting network)? Download the .bin from the Build tab first and use <b>Upload .bin</b>. Nano builds can't OTA; re-flash over USB from the Build tab.</p>
 </section>
 
 <section class="view" id="view-about">
@@ -165,11 +166,11 @@
 <h2>By board</h2>
 <table>
   <tr><th>Board</th><th>Universes</th><th>Link</th><th>Notes</th></tr>
-  <tr><td>Nano + ENC28J60</td><td>1</td><td>Ethernet</td><td>Flash 93% full, 650 bytes of RAM headroom. It's at its ceiling — no further features.</td></tr>
+  <tr><td>Nano + ENC28J60</td><td>1</td><td>Ethernet</td><td>Flash 94% full, 650 bytes of RAM headroom. It's at its ceiling — no further features, no OTA (USB re-flash only).</td></tr>
   <tr><td>Nano + W5500</td><td>1</td><td>Ethernet</td><td>Hardware TCP/IP chip, more headroom than the ENC28J60. Also works with W5100 shields.</td></tr>
-  <tr><td>ESP32 (any)</td><td>1 today</td><td>WiFi / Ethernet</td><td>Room for 2 universes on 2 UARTs — on the IDEAS list. mDNS: <code>sonor-node-xxxx.local</code>.</td></tr>
+  <tr><td>ESP32 (any)</td><td>1 today</td><td>WiFi / Ethernet</td><td>OTA from the node's own page. Room for 2 universes on 2 UARTs — on the IDEAS list. mDNS: <code>sonor-node-xxxx.local</code>.</td></tr>
   <tr><td>Olimex ESP32-POE / LilyGO T-Internet-POE</td><td>1 today</td><td>PoE Ethernet</td><td>Powered by the switch. Use a 3.3 V MAX3485 from 3V3 (or MAX485 from 5 V where the board has it).</td></tr>
-  <tr><td>ESP8266</td><td>1</td><td>WiFi</td><td>Only a TX-only second UART (D4), so no RDM. Fine as a WiFi node.</td></tr>
+  <tr><td>ESP8266</td><td>1</td><td>WiFi</td><td>OTA from the node's own page. Only a TX-only second UART (D4), so no RDM. Fine as a WiFi node.</td></tr>
 </table>
 <p>All boards: DMX refresh ~40 Hz continuous, last look held on loss of source. Art-Net 3/4 packets accepted (ArtPoll, ArtDmx), broadcast or unicast. WiFi is fine for a fixed install; for a show-critical line use a wired board.</p>
 </section>
@@ -437,10 +438,14 @@ async function renderPreview() {
   const v = { FW: document.getElementById('fw').textContent.replace(/^v/, ''), BOARD: b.name, MSG: '', NET: 0, SUB: 0, UNI: 0, SSID: wifi ? 'Sonor-Studio' : '', PASS: wifi ? '••••••••' : '',
     WIFINOTE: eth && wifi ? 'Only used if the Ethernet cable is unplugged. Leave blank to disable WiFi fallback.' : wifi ? 'Leave blank and the node opens its own hotspot (SONOR-Node-xxxx, 192.168.4.1) so you can set it up.' : 'This board has no WiFi — leave blank.',
     D1: 'selected', D0: '', IP: '2.0.0.10', MASK: '255.0.0.0', GW: '2.0.0.1', LINK: eth ? 'Ethernet' : 'WiFi', CURIP: eth ? '192.168.1.42' : '192.168.1.87', HOW: 'DHCP', HOST: 'SONOR-Node-4F52', MAC: '02:53:4F:4E:4F:52', FRAMES: 18422, WIRING: wiring };
+  v.BOARDID = b.id;
   v.WIRESPEC = JSON.stringify({ name: b.name, power: b.power, max3485: !!b.max3485, led: !!b.led, mcu: b.mcu, modules: b.modules });
   let html = nodePageTpl.replace('/*SCHEMATIC_JS*/', schemJs || '').replace(/%([A-Z0-9_]+)%/g, (m, k) => (k in v ? v[k] : m));
   if (!wifi) html = html.replace(/<div class=panel><div class=ptt>WiFi<\/div>[\s\S]*?<\/div><\/div>/, '');
   html = html.replace('<form action=/save method=post>', '<form onsubmit="return false">');
+  const PREVIEW_FW = "$('fwlatest').innerHTML='<b style=\"color:var(--amb)\">v0.4.0 available</b>';$('btnOta').disabled=false;"
+    + "window.fwUpdate=()=>say('(preview: on a real node this downloads firmware/'+BOARD+'/firmware.bin from this site and flashes it)');window.fwUpload=()=>{};window.fwCheck=()=>{};";
+  html = html.replace('fwCheck();\n<' + '/script>', PREVIEW_FW + '\n<' + '/script>');
   document.getElementById('pv').srcdoc = html;
   document.getElementById('pvUrl').textContent = eth ? 'http://192.168.1.42/' : 'http://192.168.1.87/';
 }

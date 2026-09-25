@@ -19,12 +19,12 @@ BOOT_APP0="$(ls "$ESP32_CORE"/esp32/hardware/esp32/*/tools/partitions/boot_app0.
 BOARDS=(
   "1|nano-enc28j60|arduino:avr:nano:cpu=atmega328old|"
   "2|nano-w5500|arduino:avr:nano:cpu=atmega328old|"
-  "3|esp32-wifi|esp32:esp32:esp32|ESP32"
-  "4|esp32-w5500|esp32:esp32:esp32|ESP32"
+  "3|esp32-wifi|esp32:esp32:esp32:PartitionScheme=min_spiffs|ESP32"
+  "4|esp32-w5500|esp32:esp32:esp32:PartitionScheme=min_spiffs|ESP32"
   "5|wt32-eth01|esp32:esp32:wt32-eth01|ESP32"
   "6|esp8266-wifi|esp8266:esp8266:d1_mini|ESP8266"
-  "7|olimex-esp32-poe|esp32:esp32:esp32-poe|ESP32"
-  "8|lilygo-t-internet-poe|esp32:esp32:esp32|ESP32"
+  "7|olimex-esp32-poe|esp32:esp32:esp32-poe:PartitionScheme=min_spiffs|ESP32"
+  "8|lilygo-t-internet-poe|esp32:esp32:esp32:PartitionScheme=min_spiffs|ESP32"
 )
 ONLY="${1:-}"
 

@@ -10,6 +10,7 @@
   #include <WebServer.h>
   #include <ESPmDNS.h>
   #include "driver/uart.h"
+  #include <Update.h>
   #if SONOR_BOARD == BOARD_ESP32_W5500 || SONOR_BOARD == BOARD_WT32_ETH01 || SONOR_BOARD == BOARD_OLIMEX_POE || SONOR_BOARD == BOARD_LILYGO_POE
     #define HAS_ETH 1
     #undef ETH_PHY_TYPE
@@ -48,6 +49,7 @@
   #include <WiFiUdp.h>
   #include <ESP8266WebServer.h>
   #include <ESP8266mDNS.h>
+  #include <Updater.h>
   typedef ESP8266WebServer NodeWebServer;
 #endif
 #ifndef HAS_ETH
@@ -216,26 +218,32 @@ static void handleArtnet() {
 
 #if SONOR_BOARD == BOARD_ESP32_WIFI
   #define BOARD_NAME "ESP32 DevKit (WiFi)"
+  #define BOARD_ID   "esp32-wifi"
   #define WIRESPEC "{\"name\":\"ESP32 DevKit\",\"power\":\"5V\",\"mcu\":{\"title\":\"ESP32 DevKit\",\"pins\":[[\"VIN / 5V\",\"5V\"],[\"GND\",\"GND\"],[\"GPIO17 (TX2)\",\"DI\"],[\"GPIO4\",\"DE\"]]},\"modules\":[]}"
   #define WIRING "VIN/5V -> MAX485 VCC   GND -> GND + XLR pin 1\nGPIO17 (TX2) -> DI    GPIO4 -> DE+RE (tied)\nA -> XLR pin 3 (Data+)   B -> XLR pin 2 (Data-)\nGPIO2 = on-board LED (activity)"
 #elif SONOR_BOARD == BOARD_ESP32_W5500
   #define BOARD_NAME "ESP32 + W5500 (Ethernet, WiFi fallback)"
+  #define BOARD_ID   "esp32-w5500"
   #define WIRESPEC "{\"name\":\"ESP32 + W5500\",\"power\":\"5V\",\"mcu\":{\"title\":\"ESP32 DevKit\",\"pins\":[[\"VIN / 5V\",\"5V\"],[\"GND\",\"GND\"],[\"GPIO17 (TX2)\",\"DI\"],[\"GPIO4\",\"DE\"],[\"3V3\",\"3V3\"],[\"GPIO18\",\"SCK\"],[\"GPIO19\",\"MISO\"],[\"GPIO23\",\"MOSI\"],[\"GPIO5\",\"CS\"],[\"GPIO35\",\"INT\"]]},\"modules\":[{\"title\":\"W5500 module\",\"pins\":[[\"VCC\",\"3V3\"],[\"GND\",\"GND\"],[\"SCK\",\"SCK\"],[\"MISO\",\"MISO\"],[\"MOSI\",\"MOSI\"],[\"CS\",\"CS\"],[\"INT\",\"INT\"]]}]}"
   #define WIRING "VIN/5V -> MAX485 VCC   GND -> GND + XLR pin 1\nGPIO17 (TX2) -> DI    GPIO4 -> DE+RE (tied)\nA -> XLR pin 3 (Data+)   B -> XLR pin 2 (Data-)\nW5500: 3V3 VCC, SCK 18, MISO 19, MOSI 23, CS 5, INT 35"
 #elif SONOR_BOARD == BOARD_WT32_ETH01
   #define BOARD_NAME "WT32-ETH01 (Ethernet, WiFi fallback)"
+  #define BOARD_ID   "wt32-eth01"
   #define WIRESPEC "{\"name\":\"WT32-ETH01\",\"power\":\"5V\",\"mcu\":{\"title\":\"WT32-ETH01\",\"pins\":[[\"5V\",\"5V\"],[\"GND\",\"GND\"],[\"IO17 (TXD2)\",\"DI\"],[\"IO4\",\"DE\"],[\"RX0\",\"U_TX\"],[\"TX0\",\"U_RX\"],[\"IO0\",\"U_BOOT\"]]},\"modules\":[{\"title\":\"USB-serial adapter (flashing only)\",\"pins\":[[\"TX\",\"U_TX\"],[\"RX\",\"U_RX\"],[\"GND\",\"GND\"],[\"5V\",\"5V\"]]}]}"
   #define WIRING "5V -> MAX485 VCC   GND -> GND + XLR pin 1\nIO17 (TXD2) -> DI    IO4 -> DE+RE (tied)\nA -> XLR pin 3 (Data+)   B -> XLR pin 2 (Data-)\nFlash: USB-serial TX->RX0 RX->TX0, IO0 to GND at power-up"
 #elif SONOR_BOARD == BOARD_OLIMEX_POE
   #define BOARD_NAME "Olimex ESP32-POE (PoE Ethernet, WiFi fallback)"
+  #define BOARD_ID   "olimex-esp32-poe"
   #define WIRESPEC "{\"name\":\"Olimex ESP32-POE\",\"power\":\"3V3\",\"max3485\":true,\"mcu\":{\"title\":\"Olimex ESP32-POE\",\"pins\":[[\"3V3 (EXT)\",\"3V3\"],[\"GND\",\"GND\"],[\"GPIO33\",\"DI\"],[\"GPIO32\",\"DE\"]]},\"modules\":[]}"
   #define WIRING "3V3 -> MAX3485 VCC   GND -> GND + XLR pin 1\nGPIO33 -> DI    GPIO32 -> DE+RE (tied)\nA -> XLR pin 3 (Data+)   B -> XLR pin 2 (Data-)\nPowered by PoE (802.3af). USB for flashing."
 #elif SONOR_BOARD == BOARD_LILYGO_POE
   #define BOARD_NAME "LilyGO T-Internet-POE (PoE Ethernet, WiFi fallback)"
+  #define BOARD_ID   "lilygo-t-internet-poe"
   #define WIRESPEC "{\"name\":\"LilyGO T-Internet-POE\",\"power\":\"3V3\",\"max3485\":true,\"mcu\":{\"title\":\"T-Internet-POE\",\"pins\":[[\"3V3\",\"3V3\"],[\"GND\",\"GND\"],[\"GPIO33\",\"DI\"],[\"GPIO32\",\"DE\"]]},\"modules\":[]}"
   #define WIRING "3V3 -> MAX3485 VCC   GND -> GND + XLR pin 1\nGPIO33 -> DI    GPIO32 -> DE+RE (tied)\nA -> XLR pin 3 (Data+)   B -> XLR pin 2 (Data-)\nPowered by PoE (802.3af). Flash via the LilyGO downloader."
 #else
   #define BOARD_NAME "ESP8266 (WiFi)"
+  #define BOARD_ID   "esp8266-wifi"
   #define WIRESPEC "{\"name\":\"D1 mini / NodeMCU\",\"power\":\"5V\",\"mcu\":{\"title\":\"D1 mini / NodeMCU\",\"pins\":[[\"5V\",\"5V\"],[\"GND\",\"GND\"],[\"D4 (GPIO2, TX1)\",\"DI\"],[\"D1 (GPIO5)\",\"DE\"]]},\"modules\":[]}"
   #define WIRING "5V -> MAX485 VCC   GND -> GND + XLR pin 1\nD4 (GPIO2) -> DI    D1 (GPIO5) -> DE+RE (tied)\nA -> XLR pin 3 (Data+)   B -> XLR pin 2 (Data-)\nD4 doubles as the on-board LED - flickers with DMX, normal."
 #endif
@@ -247,7 +255,7 @@ static String macStr() {
 }
 static void sendPage(const String& msg) {
   String p = FPSTR(PAGE);
-  p.replace("%BOARD%", BOARD_NAME); p.replace("%FW%", FW_VERSION); p.replace("%MSG%", msg);
+  p.replace("%BOARD%", BOARD_NAME); p.replace("%BOARDID%", BOARD_ID); p.replace("%FW%", FW_VERSION); p.replace("%MSG%", msg);
   p.replace("%NET%", String(cfg.net)); p.replace("%SUB%", String(cfg.subnet)); p.replace("%UNI%", String(cfg.universe));
   p.replace("%SSID%", cfg.ssid); p.replace("%PASS%", cfg.pass);
   p.replace("%WIFINOTE%", HAS_ETH ? "Only used if the Ethernet cable is unplugged. Leave blank to disable WiFi fallback."
@@ -279,6 +287,43 @@ static void onSave() {
 }
 static void onRestart() { sendPage("<div class=ok>Restarting…</div>"); restartAt = millis() + 500; }
 
+// ───────────────────────── OTA update (/update, /version) ─────────────────────────
+//  The node never talks to GitHub itself (no TLS on the node = no flash cost, works on isolated LANs).
+//  The BROWSER fetches firmware/<board>/firmware.bin from the Pages site and POSTs it here — or you pick a .bin by hand.
+static bool otaOk = false;
+static void onVersion() {
+  web.send(200, "application/json", String("{\"fw\":\"" FW_VERSION "\",\"board\":\"" BOARD_ID "\",\"free\":") +
+#if defined(ESP32)
+    String(ESP.getFreeSketchSpace())
+#else
+    String((ESP.getFreeSketchSpace() - 0x1000) & 0xFFFFF000)
+#endif
+    + "}");
+}
+static void onUpdateDone() {
+  web.sendHeader("Connection", "close");
+  if (otaOk) { web.send(200, "text/plain", "OK"); restartAt = millis() + 800; }
+  else       { web.send(500, "text/plain", String("FAIL: ") + Update.getError()); }
+}
+static void onUpdateUpload() {
+  HTTPUpload& up = web.upload();
+  if (up.status == UPLOAD_FILE_START) {
+    otaOk = false;
+#if defined(ESP32)
+    Update.begin(UPDATE_SIZE_UNKNOWN);
+#else
+    Update.begin((ESP.getFreeSketchSpace() - 0x1000) & 0xFFFFF000);
+#endif
+    if (LED_PIN >= 0) digitalWrite(LED_PIN, HIGH);
+  } else if (up.status == UPLOAD_FILE_WRITE) {
+    if (!Update.hasError()) Update.write(up.buf, up.currentSize);
+  } else if (up.status == UPLOAD_FILE_END) {
+    otaOk = Update.end(true);
+  } else if (up.status == UPLOAD_FILE_ABORTED) {
+    Update.end(false);
+  }
+}
+
 // ───────────────────────── setup / loop ─────────────────────────
 void nodeSetup() {
   if (LED_PIN >= 0) { pinMode(LED_PIN, OUTPUT); digitalWrite(LED_PIN, HIGH); }
@@ -294,6 +339,8 @@ void nodeSetup() {
   web.on("/save", HTTP_POST, onSave);
   web.on("/save", HTTP_GET, onSave);
   web.on("/restart", HTTP_POST, onRestart);
+  web.on("/version", HTTP_GET, onVersion);
+  web.on("/update", HTTP_POST, onUpdateDone, onUpdateUpload);
   web.begin();
   if (LED_PIN >= 0) digitalWrite(LED_PIN, LOW);
 }

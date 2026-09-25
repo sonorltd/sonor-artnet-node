@@ -38,6 +38,16 @@ Browse to the node's IP — `http://2.0.0.10/` with no DHCP, whatever the router
 
 On the AVR boards a network change needs a power-cycle; the ESP boards restart themselves.
 
+## Updating in the field (OTA)
+
+ESP boards: node page → **Firmware** → *Check for update* → *Update from SONOR site*. The **browser** fetches
+`firmware/<board>/firmware.bin` from the Pages site and POSTs it to the node's `/update` (multipart, standard
+`Update` library), so the node needs no internet and no TLS — only the phone/laptop does. `GET /version` returns
+`{fw, board, free}`. Offline network: download the .bin from the site first and use *Upload .bin*. The page links
+back to the Pages site (deep-linked to the board). ESP32 full-flash images now use the `min_spiffs` partition
+scheme (two 1.9 MB OTA slots); nodes flashed before v0.3.2 have 1.28 MB slots, which is still plenty for
+current builds. AVR boards can't OTA — the node page links to the site for a USB re-flash.
+
 ## Control4 driver
 
 `control4/sonor_artnet_dmx.c4z` — a DriverWorks driver that sends Art-Net to the node straight from the controller.
