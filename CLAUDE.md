@@ -1,7 +1,7 @@
 # STUDIO - ArtNet Node (v0.3.2)
 
 > Current version: 0.3.2 · Repo: `sonor-artnet-node` · Pages: https://sonorltd.github.io/sonor-artnet-node/ (board picker, browser flashing, wiring schematics).
-> Type: side-project / firmware (STUDIO class). Ten board variants (incl. three PoE and two ESP32-P4) → one universe of DMX out. Enttec ODE stand-in.
+> Type: side-project / firmware (STUDIO class). Three shipped boards (Nano ENC28J60 / WT32-ETH01 / Waveshare ESP32-P4-POE-ETH); seven more retired-but-buildable → one universe of DMX out. Enttec ODE stand-in.
 
 Art-Net → DMX512 node: ArtPoll/ArtPollReply discovery, ArtDmx on UDP 6454, MAX485 line driver, self-hosted config
 page (Net/Sub-Net/Universe, DHCP/static, WiFi creds), settings in EEPROM. **Read `README.md` first.**
@@ -18,7 +18,8 @@ page (Net/Sub-Net/Universe, DHCP/static, WiFi creds), settings in EEPROM. **Read
   includes `"../Ethernet.h"` (relative) so a globally installed Ethernet lib is never pulled in.
   EthernetENC patch: stray `serialPrint()` removed from `Ethernet.cpp` (dragged in HardwareSerial → clashed with
   DMXSerial's USART vectors); `UIP_CONF_MAX_CONNECTIONS` 4→1, `UIP_UDP_BACKLOG` 2→4.
-- `build.sh` — arduino-cli, all ten variants → `firmware/<board>/` (hex for AVR; bootloader/partitions/boot_app0/firmware + `manifest.json` for ESP32; firmware + manifest for ESP8266). `firmware/VERSION` is read by the page.
+- `build.sh` — arduino-cli; `SHIPPED="1 5 10"` builds by default, any other number on request. Retired boards (2,3,4,6,7,8,9) are `hidden:true` in `BOARDS[]` on the site — the picker filters them, a direct `#id` link still renders the card. Don't delete their code; un-hiding is one flag + one number in SHIPPED + a rebuild.
+- `build.sh` — arduino-cli, ten variants defined → `firmware/<board>/` (hex for AVR; bootloader/partitions/boot_app0/firmware + `manifest.json` for ESP32; firmware + manifest for ESP8266). `firmware/VERSION` is read by the page.
 - **Theme**: Sonor luxury theme lifted from APP - Lighting Design (bg #090807/#171410/#221e17, cream #F4F1EC, gold #ad9978/#c8b48e, amber #f5d05c, DM Sans; Gilroy deliberately NOT shipped — licensed font, keep it off a public repo). Logo = the house mark from `data/sonor-header.js` WORDMARK_SVG paths 1–3, inline SVG; `web/favicon.svg` gold variant.
 - `web/schematic.js` — `drawSchematic(board) → SVG string` + the `NET` colour map. Shared: the Pages site loads it as a script; `build.sh` inlines it into the on-node page at the `/*SCHEMATIC_JS*/` marker, and the preview tab does the same in JS. Per-board specs for the firmware are the `WIRESPEC` JSON strings in `esp_node.h` (same shape as `BOARDS[]` entries: name/power/max3485/mcu/modules) — keep the two in step.
 - `web/node-page.html` — the ONE source for the on-node page (ESP builds; SVG schematic + text pin list): `build.sh` turns it into `sonor-artnet-node/esp_page.h` (PROGMEM raw string, tokens `%NET%` etc. filled in `esp_node.h`), and the Pages site's *Node web page preview* tab fetches it and fills sample values into an iframe. Edit the template, run `build.sh`, commit both. AVR page is a separate, byte-counted string in `avr_node.h` (text wordmark, same palette, no SVG — flash is at 94 %).

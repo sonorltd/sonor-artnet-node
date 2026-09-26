@@ -166,13 +166,11 @@
 <h2>By board</h2>
 <table>
   <tr><th>Board</th><th>Universes</th><th>Link</th><th>Notes</th></tr>
-  <tr><td>Nano + ENC28J60</td><td>1</td><td>Ethernet</td><td>Flash 94% full, 650 bytes of RAM headroom. It's at its ceiling — no further features, no OTA (USB re-flash only).</td></tr>
-  <tr><td>Nano + W5500</td><td>1</td><td>Ethernet</td><td>Hardware TCP/IP chip, more headroom than the ENC28J60. Also works with W5100 shields.</td></tr>
-  <tr><td>ESP32 (any)</td><td>1 today</td><td>WiFi / Ethernet</td><td>OTA from the node's own page. Room for 2 universes on 2 UARTs — on the IDEAS list. mDNS: <code>sonor-node-xxxx.local</code>.</td></tr>
-  <tr><td>ESP32-P4 (Function-EV / Waveshare PoE)</td><td>1 today</td><td>Ethernet (PoE on Waveshare)</td><td>On-chip EMAC, 2 MB OTA slots. WiFi via the on-board C6 co-processor (needs the core's esp-hosted support — treat as fallback only). Same DMX pins as the C-Bus P4 build.</td></tr>
-  <tr><td>Olimex ESP32-POE / LilyGO T-Internet-POE</td><td>1 today</td><td>PoE Ethernet</td><td>Powered by the switch. Use a 3.3 V MAX3485 from 3V3 (or MAX485 from 5 V where the board has it).</td></tr>
-  <tr><td>ESP8266</td><td>1</td><td>WiFi</td><td>OTA from the node's own page. Only a TX-only second UART (D4), so no RDM. Fine as a WiFi node.</td></tr>
+  <tr><td>Nano + ENC28J60</td><td>1</td><td>Ethernet</td><td>Flash 94% full, 650 bytes of RAM headroom — at its ceiling. No OTA (USB re-flash from this page), text config page. Keep for the shield you already have.</td></tr>
+  <tr><td>WT32-ETH01</td><td>1 today</td><td>Ethernet, WiFi fallback</td><td>OTA from the node's own page, SVG wiring on the page, mDNS <code>sonor-node-xxxx.local</code>. Flashes through a USB-serial adapter (IO0 to GND at power-up). 1.9 MB OTA slots.</td></tr>
+  <tr><td>Waveshare ESP32-P4-POE-ETH</td><td>1 today</td><td>PoE Ethernet, WiFi via C6</td><td>802.3af from the switch. On-chip EMAC, 2 MB OTA slots, USB-C flashing. Room for 2 universes — on the IDEAS list.</td></tr>
 </table>
+<p class="note">Retired from the picker (firmware still builds with <code>bash build.sh &lt;n&gt;</code>, and a direct link like <code>#esp32-wifi</code> still shows the card): Nano + W5500, ESP32 DevKit WiFi, ESP32 + W5500 module, ESP8266 D1 mini, Olimex ESP32-POE, LilyGO T-Internet-POE, ESP32-P4 Function-EV.</p>
 <p>All boards: DMX refresh ~40 Hz continuous, last look held on loss of source. Art-Net 3/4 packets accepted (ArtPoll, ArtDmx), broadcast or unicast. WiFi is fine for a fixed install; for a show-critical line use a wired board.</p>
 </section>
 
@@ -214,27 +212,27 @@
 // ─────────────────────────── board definitions ───────────────────────────
 const BOARDS = [
  { id:'nano-enc28j60', name:'Arduino Nano + ENC28J60 shield', tags:['eth','web'], avr:true,
-   blurb:'The classic cheap Nano Ethernet shield (big ENC28J60 chip). The one that started this.',
+   blurb:'Budget wired node — the shield already on site. Text-only config page, USB re-flash only.',
    mcu:{title:'Arduino Nano', pins:[['5V','5V'],['GND','GND'],['D1 / TX','DI'],['D2','DE'],['D3','LED']]},
    modules:[], led:true, power:'5V',
    wireNotes:`<p>The shield stacks on the Nano — nothing to wire for Ethernet. It owns D10–D13 (SPI); the on-board D13 LED flickers with traffic, that's normal.</p><p>Uploads share D0/D1 with the MAX485. Fine in practice (DI is an input); if an upload ever fails, pull the DI wire off, flash, put it back.</p>`,
    ide:`Board <b>Arduino Nano</b> → Processor <b>ATmega328P (Old Bootloader)</b> for clones, plain <b>ATmega328P</b> for a recent genuine one. Open <code>sonor-artnet-node/sonor-artnet-node.ino</code> and Upload — libraries are bundled in <code>src/</code>, nothing to install. Board 1 is the default on AVR; no edit to <code>config.h</code> needed.`,
    setup:'eth' },
- { id:'nano-w5500', name:'Arduino Nano / Uno + W5500 or W5100 shield', tags:['eth','web'], avr:true,
+ { id:'nano-w5500', hidden:true, name:'Arduino Nano / Uno + W5500 or W5100 shield', tags:['eth','web'], avr:true,
    blurb:'WIZnet hardware-TCP/IP shields. Same wiring, more headroom.',
    mcu:{title:'Arduino Nano / Uno', pins:[['5V','5V'],['GND','GND'],['D1 / TX','DI'],['D2','DE'],['D3','LED']]},
    modules:[], led:true, power:'5V',
    wireNotes:`<p>Shield stacks on the board; it uses D10 (CS) and D11–D13 (SPI). Everything else as the ENC28J60 build.</p>`,
    ide:`Board <b>Arduino Nano</b> (or <b>Uno</b>) → in <code>sonor-artnet-node/config.h</code> uncomment <code>#define SONOR_BOARD BOARD_NANO_W5500</code> → Upload. Libraries bundled.`,
    setup:'eth' },
- { id:'esp32-wifi', name:'ESP32 DevKit — WiFi', tags:['wifi','web'],
+ { id:'esp32-wifi', hidden:true, name:'ESP32 DevKit — WiFi', tags:['wifi','web'],
    blurb:'Any ESP32 DevKit (WROOM-32). Joins your WiFi, or opens its own hotspot to be set up.',
    mcu:{title:'ESP32 DevKit', pins:[['VIN / 5V','5V'],['GND','GND'],['GPIO17 (TX2)','DI'],['GPIO4','DE']]},
    modules:[], led:false, power:'5V',
    wireNotes:`<p>The on-board LED (GPIO2) is the activity light — no external LED needed. Power the DevKit from USB or 5 V on VIN; the MAX485 wants 5 V, and its DI input is happy with the ESP32's 3.3 V logic.</p>`,
    ide:`Boards Manager: install <b>esp32</b> by Espressif (3.x). Board <b>ESP32 Dev Module</b>. No libraries to add — board 3 is the ESP32 default. Upload; hold <b>BOOT</b> while it says "Connecting…" on boards without auto-reset.`,
    setup:'wifi' },
- { id:'esp32-w5500', name:'ESP32 DevKit + W5500 module — Ethernet', tags:['eth','wifi','web'],
+ { id:'esp32-w5500', hidden:true, name:'ESP32 DevKit + W5500 module — Ethernet', tags:['eth','wifi','web'],
    blurb:'ESP32 with a £3 W5500 SPI module for wired Ethernet. WiFi as fallback if the cable is out.',
    mcu:{title:'ESP32 DevKit', pins:[['VIN / 5V','5V'],['GND','GND'],['GPIO17 (TX2)','DI'],['GPIO4','DE'],['3V3','3V3'],['GPIO18','SCK'],['GPIO19','MISO'],['GPIO23','MOSI'],['GPIO5','CS'],['GPIO35','INT']]},
    modules:[{title:'W5500 module', pins:[['VCC','3V3'],['GND','GND'],['SCK','SCK'],['MISO','MISO'],['MOSI','MOSI'],['CS','CS'],['INT','INT']]}],
@@ -243,28 +241,28 @@ const BOARDS = [
    ide:`Boards Manager: <b>esp32</b> 3.x. Board <b>ESP32 Dev Module</b>. In <code>config.h</code> uncomment <code>#define SONOR_BOARD BOARD_ESP32_W5500</code>. No extra libraries (the core's own ETH driver handles the W5500).`,
    setup:'ethwifi' },
  { id:'wt32-eth01', name:'WT32-ETH01 — Ethernet on board', tags:['eth','wifi','web'],
-   blurb:'ESP32 module with an RJ45 (LAN8720) already on it. Neatest wired option; no USB, so it flashes through a USB-serial adapter.',
+   blurb:'The standard wired node: ESP32 with RJ45 on the module, ~£10, OTA from its own page, WiFi fallback. Same module the C-Bus controller uses.',
    mcu:{title:'WT32-ETH01', pins:[['5V','5V'],['GND','GND'],['IO17 (TXD2)','DI'],['IO4','DE'],['RX0','U_TX'],['TX0','U_RX'],['IO0','U_BOOT']]},
    modules:[{title:'USB-serial adapter (flashing only)', pins:[['TX','U_TX'],['RX','U_RX'],['GND','GND'],['5V','5V']]}],
    led:false, power:'5V', bootNote:true,
    wireNotes:`<p>Feed the module <b>5 V</b> (its own regulator makes the 3.3 V). To flash: adapter TX → RX0, RX → TX0, GND, 5 V, and hold <b>IO0 to GND</b> while power is applied — then release. The adapter can stay wired for later re-flashes.</p>`,
    ide:`Boards Manager: <b>esp32</b> 3.x. Board <b>WT32-ETH01 Ethernet Module</b>. In <code>config.h</code> uncomment <code>#define SONOR_BOARD BOARD_WT32_ETH01</code>. Upload through the USB-serial adapter with IO0 grounded at power-up.`,
    setup:'ethwifi' },
- { id:'olimex-esp32-poe', name:'Olimex ESP32-POE / POE-ISO — PoE Ethernet', tags:['eth','poe','wifi','web'],
+ { id:'olimex-esp32-poe', hidden:true, name:'Olimex ESP32-POE / POE-ISO — PoE Ethernet', tags:['eth','poe','wifi','web'],
    blurb:'Proper PoE (802.3af) board, powered from the switch. The -ISO version is galvanically isolated — pick that one for anything sharing ground with an amp rack.',
    mcu:{title:'Olimex ESP32-POE', pins:[['3V3 (EXT)','3V3'],['GND','GND'],['GPIO33','DI'],['GPIO32','DE']]},
    modules:[], led:false, power:'3V3', max3485:true,
    wireNotes:`<p>Runs off PoE — nothing else to power. Use a <b>MAX3485</b> (3.3 V) module from the 3V3 pin, or a MAX485 from the board's 5 V pin if your revision breaks one out. GPIO32/33 are on the EXT2 header. Flash over the micro-USB.</p>`,
    ide:`Boards Manager: <b>esp32</b> 3.x. Board <b>OLIMEX ESP32-POE</b> (or ESP32-POE-ISO). In <code>config.h</code> uncomment <code>#define SONOR_BOARD BOARD_OLIMEX_POE</code>.`,
    setup:'ethwifi' },
- { id:'lilygo-t-internet-poe', name:'LilyGO T-Internet-POE — PoE Ethernet', tags:['eth','poe','wifi','web'],
+ { id:'lilygo-t-internet-poe', hidden:true, name:'LilyGO T-Internet-POE — PoE Ethernet', tags:['eth','poe','wifi','web'],
    blurb:'Cheaper PoE (802.3af) board. Flashes through the little USB downloader board it ships with.',
    mcu:{title:'T-Internet-POE', pins:[['3V3','3V3'],['GND','GND'],['GPIO33','DI'],['GPIO32','DE']]},
    modules:[], led:false, power:'3V3', max3485:true,
    wireNotes:`<p>Runs off PoE. Use a <b>MAX3485</b> (3.3 V) module from 3V3, or a MAX485 from the header's 5 V pin. GPIO32/33 are free on the header (the SD slot uses 2/13/14/15 — untouched). Flash by clipping the LilyGO downloader onto the header; hold its BOOT if it doesn't auto-enter download mode.</p>`,
    ide:`Boards Manager: <b>esp32</b> 3.x. Board <b>ESP32 Dev Module</b>. In <code>config.h</code> uncomment <code>#define SONOR_BOARD BOARD_LILYGO_POE</code>.`,
    setup:'ethwifi' },
- { id:'esp32-p4', name:'ESP32-P4 Function-EV — Ethernet', tags:['eth','wifi','web'],
+ { id:'esp32-p4', hidden:true, name:'ESP32-P4 Function-EV — Ethernet', tags:['eth','wifi','web'],
    blurb:'Espressif\'s big dual-core P4 with Ethernet on the chip (RJ45 on the board). Same target and pins as the Sonor C-Bus P4 build, so one dev board covers both. WiFi rides the on-board C6.',
    mcu:{title:'ESP32-P4 Function-EV', pins:[['3V3','3V3'],['GND','GND'],['GPIO23','DI'],['GPIO22','DE']]},
    modules:[], led:false, power:'3V3', max3485:true,
@@ -272,13 +270,13 @@ const BOARDS = [
    ide:`Boards Manager: <b>esp32</b> 3.x (P4 needs core 3.1+). Board <b>ESP32P4 Dev Module</b>, Partition Scheme <b>No FS (2MB APP x2)</b>. Board 9 is the P4 default — no edit to <code>config.h</code> needed.`,
    setup:'ethwifi' },
  { id:'esp32-p4-poe', name:'Waveshare ESP32-P4-POE-ETH — PoE Ethernet', tags:['eth','poe','wifi','web'],
-   blurb:'ESP32-P4 with an RJ45 and 802.3af PoE on the board. The most capable PoE option here.',
+   blurb:'The PoE node: ESP32-P4 with RJ45 + 802.3af on the board — one Cat5e, no PSU. Same P4 target and DMX pins as the C-Bus P4 build.',
    mcu:{title:'ESP32-P4-POE-ETH', pins:[['3V3','3V3'],['GND','GND'],['GPIO23','DI'],['GPIO22','DE']]},
    modules:[], led:false, power:'3V3', max3485:true,
    wireNotes:`<p>Runs off PoE. <b>MAX3485</b> from 3V3, DMX on GPIO23 / 22 (same as the Function-EV build). Flash over USB-C; hold BOOT if needed. Check the GPIO23/22 pads aren't claimed by an expansion you've fitted (camera / display headers use other pins, but check the Waveshare pinout for your revision).</p>`,
    ide:`Boards Manager: <b>esp32</b> 3.x. Board <b>Waveshare ESP32-P4-POE-ETH</b>, Partition Scheme <b>No FS (2MB APP x2)</b>. In <code>config.h</code> uncomment <code>#define SONOR_BOARD BOARD_ESP32_P4_POE</code>.`,
    setup:'ethwifi' },
- { id:'esp8266-wifi', name:'Wemos D1 mini / NodeMCU (ESP8266) — WiFi', tags:['wifi','web'],
+ { id:'esp8266-wifi', hidden:true, name:'Wemos D1 mini / NodeMCU (ESP8266) — WiFi', tags:['wifi','web'],
    blurb:'The £2 WiFi board. Perfectly good for a single wireless universe.',
    mcu:{title:'D1 mini / NodeMCU', pins:[['5V','5V'],['GND','GND'],['D4 (GPIO2, TX1)','DI'],['D1 (GPIO5)','DE']]},
    modules:[], led:false, power:'5V',
@@ -348,7 +346,7 @@ document.querySelectorAll('input[name=pw]').forEach(r => r.onchange = () => rend
 
 // ─────────────────────────── board picker ───────────────────────────
 const boardsEl = document.getElementById('boards');
-BOARDS.forEach(b => {
+BOARDS.filter(b => !b.hidden || location.hash.slice(1) === b.id).forEach(b => {
   const d = document.createElement('div'); d.className = 'board'; d.dataset.id = b.id;
   d.innerHTML = `<b>${b.name}</b><span>${b.blurb}</span>` + b.tags.map(t => `<i class="tag ${t}">${{eth:'Ethernet',poe:'PoE',wifi:'WiFi',web:'Browser flash'}[t]}</i>`).join('');
   d.onclick = () => select(b.id);

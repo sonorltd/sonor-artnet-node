@@ -16,6 +16,8 @@ ESP32_CORE="$($CLI config dump 2>/dev/null | grep -o '/[^ ]*packages' | head -1 
 BOOT_APP0="$(ls "$ESP32_CORE"/esp32/hardware/esp32/*/tools/partitions/boot_app0.bin 2>/dev/null | head -1)"
 
 # id | folder | fqbn | chip family for esp-web-tools ("" = AVR)
+# The three the site offers are built by default; the rest are RETIRED (still compile — pass their number explicitly).
+SHIPPED="1 5 10"
 BOARDS=(
   "1|nano-enc28j60|arduino:avr:nano:cpu=atmega328old|"
   "2|nano-w5500|arduino:avr:nano:cpu=atmega328old|"
@@ -42,7 +44,7 @@ FW=$(grep -o 'FW_VERSION *"[^"]*"' sonor-artnet-node/config.h | cut -d'"' -f2)
 
 for row in "${BOARDS[@]}"; do
   IFS='|' read -r id dir fqbn chip <<<"$row"
-  [[ -n "$ONLY" && "$ONLY" != "$id" ]] && continue
+  if [[ -n "$ONLY" ]]; then [[ "$ONLY" != "$id" ]] && continue; else [[ " $SHIPPED " != *" $id "* ]] && continue; fi
   echo "▸ [$id] $dir  ($fqbn)"
   tmp="$(mktemp -d)"
   $CLI compile --fqbn "$fqbn" \

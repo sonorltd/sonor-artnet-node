@@ -10,18 +10,15 @@ notes are on the same page.
 
 ## Boards
 
-| # | Board | Link | DMX TX | DE/RE | LED | Notes |
-|---|---|---|---|---|---|---|
-| 1 | Arduino Nano / Uno + **ENC28J60** shield | Ethernet | D1 | D2 | D3 | The original target. Flash 93 % full — at its ceiling. |
-| 2 | Arduino Nano / Uno + **W5500 / W5100** shield | Ethernet | D1 | D2 | D3 | More headroom than the ENC28J60. |
-| 3 | **ESP32** DevKit | WiFi | GPIO17 | GPIO4 | GPIO2 (on-board) | Hotspot for first-time setup. |
-| 4 | ESP32 DevKit + **W5500** SPI module | Ethernet, WiFi fallback | GPIO17 | GPIO4 | GPIO2 | W5500 on VSPI: SCK 18 / MISO 19 / MOSI 23 / CS 5 / INT 35, 3.3 V. |
-| 5 | **WT32-ETH01** (ESP32 + LAN8720) | Ethernet, WiFi fallback | IO17 | IO4 | — | RJ45 on board; flash via USB-serial with IO0 → GND at power-up. |
-| 6 | Wemos D1 mini / NodeMCU (**ESP8266**) | WiFi | D4 (GPIO2) | D1 (GPIO5) | — | Hotspot for first-time setup. |
-| 7 | **Olimex ESP32-POE / POE-ISO** | PoE Ethernet, WiFi fallback | GPIO33 | GPIO32 | — | 802.3af from the switch. LAN8710 addr 0, power 12, clock out GPIO17. Use a 3.3 V MAX3485. |
-| 8 | **LilyGO T-Internet-POE** | PoE Ethernet, WiFi fallback | GPIO33 | GPIO32 | — | 802.3af from the switch. LAN8720 addr 0, power 5, clock out GPIO17. Use a 3.3 V MAX3485. |
-| 9 | **ESP32-P4 Function-EV** (P4 dev module) | Ethernet (on-chip EMAC), WiFi via C6 | GPIO23 | GPIO22 | — | Same pins as the Sonor C-Bus P4 build. Core 3.1+. `no_fs` partitions (2 MB OTA slots). Use a 3.3 V MAX3485. |
-| 10 | **Waveshare ESP32-P4-POE-ETH** | PoE Ethernet, WiFi via C6 | GPIO23 | GPIO22 | — | 802.3af on board. Same firmware layout as 9. |
+Three are offered on the site and shipped as prebuilt firmware:
+
+| # | Board | Link | DMX TX | DE/RE | Notes |
+|---|---|---|---|---|---|
+| 1 | Arduino Nano + **ENC28J60** shield | Ethernet | D1 | D2 (LED D3) | The shield already on site. Flash 94 % full — no OTA, text config page. |
+| 5 | **WT32-ETH01** (ESP32 + LAN8720) | Ethernet, WiFi fallback | IO17 | IO4 | The standard wired node, ~£10. OTA from its page. Flash via USB-serial, IO0 → GND at power-up. |
+| 10 | **Waveshare ESP32-P4-POE-ETH** | PoE Ethernet, WiFi via C6 | GPIO23 | GPIO22 | The PoE node. On-chip EMAC, `no_fs` partitions (2 MB OTA slots). 3.3 V MAX3485. Same pins as the C-Bus P4 build. |
+
+Retired but still in `config.h` / `esp_node.h` and buildable with `bash build.sh <n>` (hidden on the site; a direct `#<id>` link still shows the card): 2 Nano + W5500, 3 ESP32 DevKit WiFi, 4 ESP32 + W5500, 6 ESP8266 D1 mini, 7 Olimex ESP32-POE, 8 LilyGO T-Internet-POE, 9 ESP32-P4 Function-EV.
 
 All boards: MAX485 VCC → 5 V (MAX3485 → 3V3 on the PoE boards), GND → GND, A → XLR pin 3, B → XLR pin 2, GND → XLR pin 1. DE and RE tied together.
 
@@ -66,7 +63,7 @@ web/node-page.html          the on-node web page template → build.sh generates
 web/schematic.js            SVG wiring schematic renderer, shared by the Pages site and the on-node page
 firmware/<board>/           prebuilt binaries + esp-web-tools manifests (output of build.sh)
 web/avrgirl-arduino.js      browser-side AVR flasher (Web Serial, STK500v1)
-build.sh                    compiles all 10 variants with arduino-cli into firmware/
+build.sh                    compiles the 3 shipped variants (or any one by number) with arduino-cli into firmware/
 sonor-artnet-node/          the Arduino sketch
   sonor-artnet-node.ino       thin entry: picks avr_node.h or esp_node.h
   config.h                    board selection, factory defaults, pin maps
@@ -85,7 +82,7 @@ defaults (1 on AVR, 3 on ESP32, 6 on ESP8266) — uncomment the matching `#defin
 package. Do **not** install EthernetENC from Library Manager alongside this: the bundled copy carries a
 one-line patch the stock library needs to link with DMXSerial.
 
-Command line: `bash build.sh` (or `bash build.sh 3` for one board) regenerates `firmware/` for all ten variants.
+Command line: `bash build.sh` (or `bash build.sh 3` for one board) regenerates `firmware/` for the three shipped boards; `bash build.sh 7` builds a retired one.
 
 ## Prebuilt hex / bin without the browser
 
