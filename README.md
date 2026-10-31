@@ -49,11 +49,18 @@ current builds. AVR boards can't OTA — the node page links to the site for a U
 
 ## Control4 driver
 
-`control4/sonor_artnet_dmx.c4z` — a DriverWorks driver that sends Art-Net to the node straight from the controller.
-Sixteen **Fixture** light proxies, each with a DMX start address and type (Dimmer / RGB / RGBW), so every RGB(W)
-fixture gets the OS 3.3 colour wheel and CCT slider in Navigator and works in Lighting Scenes. Add via
-Composer › Driver › Add or Update Driver, set **Node IP** + Net / Sub-Net / Universe, then address the slots.
-Rebuild with `control4/build-c4z.sh` (runs the offline harness in `control4/test/` first).
+Control4 talks Art-Net to the node straight from the controller — no DMX gateway. Two kinds of driver
+(both in `control4/`, also on the site's Control4 tab):
+
+- **Sonor Art-Net Node** (`sonor_artnet_node.c4z`) — one per node / universe. Node IP, Net / Sub-Net /
+  Universe, fades, keep-alive, ArtPoll status, and a **Patch** list of every bound light (⚠ on overlaps).
+- **Sonor Art-Net Light** — one per fixture, in its room: **Colour** (`sonor_artnet_colour.c4z`, RGB / RGBW,
+  colour wheel + white slider), **Tunable White** (`sonor_artnet_tunable_white.c4z`, WW + CW) or **Dimmer**
+  (`sonor_artnet_dimmer.c4z`). Set its **DMX Address**, then Connections › bind *Art-Net Node* to the Node's *Lights*.
+
+The driver source lives in the Sonor Control4 driver suite (`C4 - Drivers/` in the workspace — `drivers/artnet-*`);
+its `publish.sh` copies the built `.c4z` files here. The old 16-fixture `sonor_artnet_dmx.c4z` is kept in
+`control4/legacy/` for sites that already run it.
 
 ## Repo layout
 
