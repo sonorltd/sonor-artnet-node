@@ -31,7 +31,7 @@
   most likely thing to need a tweak on your OS build.
 ]]
 
-DRIVER_VERSION = "0.1.0"
+DRIVER_VERSION = "0.1.1"
 NET_BINDING    = 6001
 ARTNET_PORT    = 6454
 FIRST_PROXY    = 5001

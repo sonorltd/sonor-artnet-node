@@ -133,5 +133,9 @@ notes = {}
 announceCapabilities(2); announceCapabilities(1)
 check(notes[1].t.supports_color == "false" and notes[3].t.supports_color == "true", "supports_color per type")
 
+print("Version: version.lua drives DRIVER_VERSION, Driver Version and <version>")
+do local r = os.execute("python3 tools/stamp_version.py . --check >/dev/null")
+check(r == 0 or r == true, "every version site agrees with version.lua") end
+
 print(fails == 0 and "\nALL PASSED" or ("\n" .. fails .. " FAILED"))
 os.exit(fails == 0 and 0 or 1)

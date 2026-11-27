@@ -6,8 +6,8 @@
   <name>Sonor Art-Net DMX Node</name>
   <model>Art-Net DMX (16 fixtures, colour)</model>
   <created>09/18/2026 12:00</created>
-  <modified>09/18/2026 12:00</modified>
-  <version>1</version>
+  <modified>11/27/2026 18:55</modified>
+  <version>101</version>
   <control>lua_gen</control>
   <controlmethod>ip</controlmethod>
   <driver>DriverWorks</driver>
@@ -20,7 +20,7 @@
     <documentation file="www/documentation.html"/>
     <script file="driver.lua"/>
     <properties>
-      <property><name>Driver Version</name><type>STRING</type><readonly>true</readonly><default>0.1.0</default></property>
+      <property><name>Driver Version</name><type>STRING</type><readonly>true</readonly><default>0.1.1</default></property>
       <property><name>Node IP</name><type>STRING</type><default></default></property>
       <property><name>Art-Net Net</name><type>RANGED_INTEGER</type><minimum>0</minimum><maximum>127</maximum><default>0</default></property>
       <property><name>Art-Net Sub-Net</name><type>RANGED_INTEGER</type><minimum>0</minimum><maximum>15</maximum><default>0</default></property>
