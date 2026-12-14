@@ -1,0 +1,824 @@
+{
+ "version": "2.1.0",
+ "boards": {
+  "wt32": {
+   "name": "WT32-ETH01",
+   "part": "AN-P03",
+   "l": 54.88,
+   "w": 25.32,
+   "jc": 12.66,
+   "x0": 5.4,
+   "over": 5.2,
+   "jl": 21.5,
+   "pins": [
+    15.7,
+    46.0
+   ],
+   "drop": 8.54,
+   "slack": 0.3,
+   "front": [
+    [
+     0,
+     6.5,
+     0,
+     3.4
+    ],
+    [
+     0,
+     6.5,
+     21.92,
+     25.32
+    ]
+   ],
+   "rear": [
+    [
+     7.4,
+     0,
+     2.7
+    ],
+    [
+     7.4,
+     22.62,
+     25.32
+    ]
+   ],
+   "lips": [
+    [
+     0,
+     2.9
+    ],
+    [
+     22.42,
+     25.32
+    ]
+   ],
+   "ov": 1.8,
+   "top": [
+    [
+     29.4,
+     54.88,
+     3.66,
+     21.66,
+     3.2
+    ]
+   ],
+   "y0": 2.92,
+   "mount": {
+    "no": "AN-P03",
+    "title": "mount, WT32-ETH01",
+    "size": [
+     86.3,
+     25.8,
+     33.7
+    ],
+    "cm3": 4.9,
+    "nonmanifold": 0,
+    "watertight": true,
+    "bodies": 1
+   }
+  },
+  "p4": {
+   "name": "Waveshare ESP32-P4-POE-ETH",
+   "part": "AN-P04",
+   "l": 78.0,
+   "w": 21.0,
+   "jc": 9.56,
+   "x0": 2.72,
+   "over": 0,
+   "jl": 22.26,
+   "pins": [
+    23.8,
+    74.6
+   ],
+   "drop": 8.54,
+   "slack": 0.4,
+   "front": [
+    [
+     0,
+     4.5,
+     0,
+     21.0
+    ]
+   ],
+   "rear": [
+    [
+     3.0,
+     0,
+     4.0
+    ],
+    [
+     3.0,
+     17.0,
+     21.0
+    ]
+   ],
+   "lips": [
+    [
+     0,
+     3.6
+    ],
+    [
+     17.4,
+     21.0
+    ]
+   ],
+   "ov": 1.8,
+   "top": [
+    [
+     22.3,
+     54.5,
+     0,
+     21.0,
+     18.0
+    ],
+    [
+     54.5,
+     72.0,
+     3.0,
+     18.0,
+     6.0
+    ],
+    [
+     70.5,
+     79.2,
+     6.0,
+     15.0,
+     3.4
+    ]
+   ],
+   "y0": 6.02,
+   "mount": {
+    "no": "AN-P04",
+    "title": "mount, Waveshare ESP32-P4-POE-ETH",
+    "size": [
+     86.3,
+     25.8,
+     33.7
+    ],
+    "cm3": 4.9,
+    "nonmanifold": 0,
+    "watertight": true,
+    "bodies": 1
+   }
+  },
+  "nano": {
+   "name": "Arduino Nano + ENC28J60 shield",
+   "part": "AN-P05",
+   "l": 67.0,
+   "w": 18.0,
+   "jc": 9.0,
+   "x0": 2.72,
+   "over": 0,
+   "jl": 21.5,
+   "pins": [
+    22.0,
+    63.0
+   ],
+   "drop": 8.54,
+   "slack": 1.0,
+   "front": [
+    [
+     0,
+     4.5,
+     0,
+     18.0
+    ]
+   ],
+   "rear": [
+    [
+     5.0,
+     4.5,
+     13.5
+    ]
+   ],
+   "lips": [
+    [
+     5.0,
+     13.0
+    ]
+   ],
+   "ov": 2.6,
+   "top": [
+    [
+     22.0,
+     63.0,
+     0,
+     2.6,
+     8.5
+    ],
+    [
+     22.0,
+     63.0,
+     15.4,
+     18.0,
+     8.5
+    ],
+    [
+     21.6,
+     65.2,
+     0,
+     18.0,
+     null
+    ]
+   ],
+   "y0": 6.58,
+   "mount": {
+    "no": "AN-P05",
+    "title": "mount, Arduino Nano + ENC28J60 shield",
+    "size": [
+     86.3,
+     25.8,
+     33.7
+    ],
+    "cm3": 5.1,
+    "nonmanifold": 0,
+    "watertight": true,
+    "bodies": 1
+   }
+  }
+ },
+ "outer": {
+  "l": 114.0,
+  "w": 53.04,
+  "h": 39.2,
+  "w_ears": 77.0
+ },
+ "inner": {
+  "l": 109.0,
+  "w": 48.0,
+  "h": 34.0
+ },
+ "walls": {
+  "side": 2.52,
+  "dmx": 2.52,
+  "floor": 2.4,
+  "lid": 2.8
+ },
+ "key": {
+  "w": 14.5,
+  "h": 16.2,
+  "step": 9.8,
+  "lug": 1.4,
+  "arm": 19.5,
+  "hook": 20.7,
+  "catch": 8.0,
+  "l": 33.0,
+  "bw": 19.7,
+  "below": 2.0,
+  "above": 22.0,
+  "y": 40.25,
+  "z": 6.0,
+  "cut": {
+   "skin": 1.4,
+   "w": 14.9,
+   "h": 16.7,
+   "lw": 14.9,
+   "lh": 19.4,
+   "z0": 4.2,
+   "z1": 27.6,
+   "yw": 10.2
+  }
+ },
+ "rs": {
+  "l": 45.0,
+  "w": 15.0,
+  "t": 1.6,
+  "x": 25.0,
+  "y": 32.75,
+  "z": 12.4
+ },
+ "usb": {
+  "w": 20.32,
+  "d": 13.97,
+  "t": 1.6,
+  "h": 4.77,
+  "x": 2.67,
+  "yb": 47.2,
+  "z": 8.84,
+  "yc": 44.015,
+  "zc": 19.0,
+  "open": [
+   7.6,
+   13.4
+  ]
+ },
+ "rj": {
+  "w": 16.0,
+  "h": 13.5,
+  "y": 15.58,
+  "notch": 16.6,
+  "z0": 13.5,
+  "z1": 28.1
+ },
+ "boss": [
+  [
+   6.720000000000001,
+   32.84
+  ],
+  [
+   107.48,
+   6.52
+  ],
+  [
+   109.1,
+   46.519999999999996
+  ]
+ ],
+ "logo": {
+  "h": 17.0,
+  "x": 57.0,
+  "z": 24.0,
+  "out": 0.6
+ },
+ "insert": {
+  "od": 4.5,
+  "l": 6.0,
+  "hole": 4.2,
+  "depth": 9.0,
+  "depth_key": 7.3
+ },
+ "ears": {
+  "x": 57.0,
+  "l": 24.0,
+  "out": 12.0,
+  "t": 3.2,
+  "slot": 4.5,
+  "run": 7.0
+ },
+ "pz": 12.4,
+ "t": 1.6,
+ "zt": 36.4,
+ "mesh": {
+  "body": {
+   "no": "AN-P01",
+   "title": "case body",
+   "size": [
+    114.0,
+    77.0,
+    36.4
+   ],
+   "cm3": 50.3,
+   "nonmanifold": 0,
+   "watertight": true,
+   "bodies": 1
+  },
+  "lid": {
+   "no": "AN-P02",
+   "title": "case lid",
+   "size": [
+    114.0,
+    53.0,
+    13.4
+   ],
+   "cm3": 18.6,
+   "nonmanifold": 0,
+   "watertight": true,
+   "bodies": 1
+  },
+  "mount-wt32": {
+   "no": "AN-P03",
+   "title": "mount, WT32-ETH01",
+   "size": [
+    86.3,
+    25.8,
+    33.7
+   ],
+   "cm3": 4.9,
+   "nonmanifold": 0,
+   "watertight": true,
+   "bodies": 1
+  },
+  "mount-p4": {
+   "no": "AN-P04",
+   "title": "mount, Waveshare ESP32-P4-POE-ETH",
+   "size": [
+    86.3,
+    25.8,
+    33.7
+   ],
+   "cm3": 4.9,
+   "nonmanifold": 0,
+   "watertight": true,
+   "bodies": 1
+  },
+  "mount-nano": {
+   "no": "AN-P05",
+   "title": "mount, Arduino Nano + ENC28J60 shield",
+   "size": [
+    86.3,
+    25.8,
+    33.7
+   ],
+   "cm3": 5.1,
+   "nonmanifold": 0,
+   "watertight": true,
+   "bodies": 1
+  },
+  "blank": {
+   "no": "AN-P06",
+   "title": "USB-C blank",
+   "size": [
+    16.6,
+    20.3,
+    6.8
+   ],
+   "cm3": 0.8,
+   "nonmanifold": 0,
+   "watertight": true,
+   "bodies": 1
+  }
+ },
+ "fit": [
+  {
+   "rule": "Body clear of the lid",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "RS-485 module clear of the body",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "RS-485 module clear of the lid",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Jumper plugs clear of the body",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Jumper plugs clear of the lid",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "RJ45 keystone jack clear of the body",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "RJ45 keystone jack clear of the lid",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "USB-C board clear of the body",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "USB-C board clear of the lid",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "RS-485 module clear of RJ45 keystone jack",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "RS-485 module clear of USB-C board",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Jumper plugs clear of RJ45 keystone jack",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Jumper plugs clear of USB-C board",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "RJ45 keystone jack clear of USB-C board",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "RS-485 module drops straight in from above",
+   "ok": true,
+   "got": "0.000 mm³ in the way"
+  },
+  {
+   "rule": "USB-C board drops straight in from above",
+   "ok": true,
+   "got": "0.000 mm³ in the way"
+  },
+  {
+   "rule": "USB-C blank clear of the body",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "USB-C blank clear of the lid",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "WT32-ETH01: mount clear of the body",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "WT32-ETH01: mount clear of the lid",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "WT32-ETH01: board clear of its mount",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "WT32-ETH01: board clear of the body",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "WT32-ETH01: board clear of the lid",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "WT32-ETH01: board and mount clear of RS-485 module",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "WT32-ETH01: board and mount clear of Jumper plugs",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "WT32-ETH01: board and mount clear of RJ45 keystone jack",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "WT32-ETH01: board and mount clear of USB-C board",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "WT32-ETH01: board tilts into its mount",
+   "ok": true,
+   "got": "0.000 mm³ at the worst angle"
+  },
+  {
+   "rule": "WT32-ETH01: board drops straight in from above",
+   "ok": true,
+   "got": "0.000 mm³ in the way"
+  },
+  {
+   "rule": "WT32-ETH01: mount drops straight in from above",
+   "ok": true,
+   "got": "0.000 mm³ in the way"
+  },
+  {
+   "rule": "WT32-ETH01: board sits on its shelves",
+   "ok": true,
+   "got": "84 mm² held"
+  },
+  {
+   "rule": "WT32-ETH01: lips stop the back edge lifting",
+   "ok": true,
+   "got": "caught within 1.2 mm"
+  },
+  {
+   "rule": "WT32-ETH01: RJ45 reachable from outside",
+   "ok": true,
+   "got": "0.2 mm inside the face"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: mount clear of the body",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: mount clear of the lid",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: board clear of its mount",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: board clear of the body",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: board clear of the lid",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: board and mount clear of RS-485 module",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: board and mount clear of Jumper plugs",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: board and mount clear of RJ45 keystone jack",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: board and mount clear of USB-C board",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: board tilts into its mount",
+   "ok": true,
+   "got": "0.000 mm³ at the worst angle"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: board drops straight in from above",
+   "ok": true,
+   "got": "0.000 mm³ in the way"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: mount drops straight in from above",
+   "ok": true,
+   "got": "0.000 mm³ in the way"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: board sits on its shelves",
+   "ok": true,
+   "got": "118 mm² held"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: lips stop the back edge lifting",
+   "ok": true,
+   "got": "caught within 1.2 mm"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: RJ45 reachable from outside",
+   "ok": true,
+   "got": "2.7 mm inside the face"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: mount clear of the body",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: mount clear of the lid",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: board clear of its mount",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: board clear of the body",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: board clear of the lid",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: board and mount clear of RS-485 module",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: board and mount clear of Jumper plugs",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: board and mount clear of RJ45 keystone jack",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: board and mount clear of USB-C board",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: board tilts into its mount",
+   "ok": true,
+   "got": "0.000 mm³ at the worst angle"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: board drops straight in from above",
+   "ok": true,
+   "got": "0.000 mm³ in the way"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: mount drops straight in from above",
+   "ok": true,
+   "got": "0.000 mm³ in the way"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: board sits on its shelves",
+   "ok": true,
+   "got": "126 mm² held"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: lips stop the back edge lifting",
+   "ok": true,
+   "got": "caught within 1.2 mm"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: RJ45 reachable from outside",
+   "ok": true,
+   "got": "2.7 mm inside the face"
+  },
+  {
+   "rule": "Raised logo clear of the ears, air inlets and lid line",
+   "ok": true,
+   "got": "4.3 mm above the inlets, 3.9 below the lid"
+  },
+  {
+   "rule": "Raised logo strokes are at least 0.8 wide",
+   "ok": true,
+   "got": "0.3 % of it is thinner"
+  },
+  {
+   "rule": "The smaller 44 × 14 module still sits on the cradle",
+   "ok": true,
+   "got": "104 mm² held"
+  },
+  {
+   "rule": "USB-C plug moulding (12.35 × 6.5 maximum) passes the opening",
+   "ok": true,
+   "got": "13.4 × 7.6 opening"
+  },
+  {
+   "rule": "Keystone jack is held when a plug is pushed in",
+   "ok": true,
+   "got": "21 mm³ of hook behind the ledge"
+  },
+  {
+   "rule": "Keystone jack is held when a plug is pulled out",
+   "ok": true,
+   "got": "108 mm³ of shoulder on the ledge"
+  },
+  {
+   "rule": "Keystone ledge is the recommended 1.6 panel",
+   "ok": true,
+   "got": "1.7 mm"
+  },
+  {
+   "rule": "Wiring room, RS-485 module to the jack",
+   "ok": true,
+   "got": "9.1 mm"
+  },
+  {
+   "rule": "Room over the jumper plugs",
+   "ok": true,
+   "got": "5.9 mm"
+  },
+  {
+   "rule": "Mesh gate: body",
+   "ok": true,
+   "got": "{'nonmanifold': 0, 'watertight': True, 'bodies': 1}"
+  },
+  {
+   "rule": "Mesh gate: lid",
+   "ok": true,
+   "got": "{'nonmanifold': 0, 'watertight': True, 'bodies': 1}"
+  },
+  {
+   "rule": "Mesh gate: mount-wt32",
+   "ok": true,
+   "got": "{'nonmanifold': 0, 'watertight': True, 'bodies': 1}"
+  },
+  {
+   "rule": "Mesh gate: mount-p4",
+   "ok": true,
+   "got": "{'nonmanifold': 0, 'watertight': True, 'bodies': 1}"
+  },
+  {
+   "rule": "Mesh gate: mount-nano",
+   "ok": true,
+   "got": "{'nonmanifold': 0, 'watertight': True, 'bodies': 1}"
+  },
+  {
+   "rule": "Mesh gate: blank",
+   "ok": true,
+   "got": "{'nonmanifold': 0, 'watertight': True, 'bodies': 1}"
+  }
+ ],
+ "result": "PASS"
+}

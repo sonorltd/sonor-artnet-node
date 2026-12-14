@@ -1,0 +1,339 @@
+{
+ "wt32": {
+  "name": "artnet-node-case_wt32",
+  "slicer": "Bambu Studio CLI 2.9.2",
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "plate": "Textured PEI",
+  "process": "0.20mm Standard @BBL P2S",
+  "process_changes": {
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "parts": [
+   {
+    "name": "AN-P01 case body",
+    "source": "case/out/artnet-node-case_body.stl",
+    "qty": 1,
+    "size_mm": [
+     114.0,
+     77.0,
+     36.4
+    ],
+    "volume_cm3": 50.3,
+    "mesh": "PASS",
+    "nonmanifold": 0,
+    "watertight": true,
+    "slivers": 0,
+    "bodies": 1
+   },
+   {
+    "name": "AN-P02 case lid",
+    "source": "case/out/artnet-node-case_lid.stl",
+    "qty": 1,
+    "size_mm": [
+     114.0,
+     53.0,
+     13.4
+    ],
+    "volume_cm3": 18.6,
+    "mesh": "PASS",
+    "nonmanifold": 0,
+    "watertight": true,
+    "slivers": 0,
+    "bodies": 1
+   },
+   {
+    "name": "AN-P03 mount, WT32-ETH01",
+    "source": "case/out/artnet-node-case_mount-wt32.stl",
+    "qty": 1,
+    "size_mm": [
+     86.3,
+     25.8,
+     33.7
+    ],
+    "volume_cm3": 4.9,
+    "mesh": "PASS",
+    "nonmanifold": 0,
+    "watertight": true,
+    "slivers": 0,
+    "bodies": 1
+   }
+  ],
+  "pieces": 3,
+  "parts_volume_cm3": 73.8,
+  "materials": {
+   "PLA": {
+    "material": "PLA",
+    "gbp_per_kg": 9.98,
+    "plates": [
+     {
+      "plate": 1,
+      "seconds": 10785,
+      "grams": 79.9,
+      "metres": 26.8,
+      "cost_gbp": 0.8
+     }
+    ],
+    "total": {
+     "seconds": 10785,
+     "grams": 79.9,
+     "metres": 26.8,
+     "cost_gbp": 0.8
+    },
+    "prime_tower": true
+   },
+   "PETG": {
+    "material": "PETG",
+    "gbp_per_kg": 7.27,
+    "plates": [
+     {
+      "plate": 1,
+      "seconds": 11022,
+      "grams": 80.0,
+      "metres": 25.98,
+      "cost_gbp": 0.58
+     }
+    ],
+    "total": {
+     "seconds": 11022,
+     "grams": 80.0,
+     "metres": 25.98,
+     "cost_gbp": 0.58
+    },
+    "prime_tower": true
+   }
+  },
+  "notes": []
+ },
+ "p4": {
+  "name": "artnet-node-case_p4",
+  "slicer": "Bambu Studio CLI 2.9.2",
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "plate": "Textured PEI",
+  "process": "0.20mm Standard @BBL P2S",
+  "process_changes": {
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "parts": [
+   {
+    "name": "AN-P01 case body",
+    "source": "case/out/artnet-node-case_body.stl",
+    "qty": 1,
+    "size_mm": [
+     114.0,
+     77.0,
+     36.4
+    ],
+    "volume_cm3": 50.3,
+    "mesh": "PASS",
+    "nonmanifold": 0,
+    "watertight": true,
+    "slivers": 0,
+    "bodies": 1
+   },
+   {
+    "name": "AN-P02 case lid",
+    "source": "case/out/artnet-node-case_lid.stl",
+    "qty": 1,
+    "size_mm": [
+     114.0,
+     53.0,
+     13.4
+    ],
+    "volume_cm3": 18.6,
+    "mesh": "PASS",
+    "nonmanifold": 0,
+    "watertight": true,
+    "slivers": 0,
+    "bodies": 1
+   },
+   {
+    "name": "AN-P04 mount, ESP32-P4-POE-ETH",
+    "source": "case/out/artnet-node-case_mount-p4.stl",
+    "qty": 1,
+    "size_mm": [
+     86.3,
+     25.8,
+     33.7
+    ],
+    "volume_cm3": 4.9,
+    "mesh": "PASS",
+    "nonmanifold": 0,
+    "watertight": true,
+    "slivers": 0,
+    "bodies": 1
+   },
+   {
+    "name": "AN-P06 USB-C blank",
+    "source": "case/out/artnet-node-case_blank.stl",
+    "qty": 1,
+    "size_mm": [
+     16.6,
+     20.3,
+     6.8
+    ],
+    "volume_cm3": 0.8,
+    "mesh": "PASS",
+    "nonmanifold": 0,
+    "watertight": true,
+    "slivers": 0,
+    "bodies": 1
+   }
+  ],
+  "pieces": 4,
+  "parts_volume_cm3": 74.6,
+  "materials": {
+   "PLA": {
+    "material": "PLA",
+    "gbp_per_kg": 9.98,
+    "plates": [
+     {
+      "plate": 1,
+      "seconds": 10838,
+      "grams": 80.9,
+      "metres": 27.11,
+      "cost_gbp": 0.81
+     }
+    ],
+    "total": {
+     "seconds": 10838,
+     "grams": 80.9,
+     "metres": 27.11,
+     "cost_gbp": 0.81
+    },
+    "prime_tower": true
+   },
+   "PETG": {
+    "material": "PETG",
+    "gbp_per_kg": 7.27,
+    "plates": [
+     {
+      "plate": 1,
+      "seconds": 11057,
+      "grams": 80.9,
+      "metres": 26.29,
+      "cost_gbp": 0.59
+     }
+    ],
+    "total": {
+     "seconds": 11057,
+     "grams": 80.9,
+     "metres": 26.29,
+     "cost_gbp": 0.59
+    },
+    "prime_tower": true
+   }
+  },
+  "notes": []
+ },
+ "nano": {
+  "name": "artnet-node-case_nano",
+  "slicer": "Bambu Studio CLI 2.9.2",
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "plate": "Textured PEI",
+  "process": "0.20mm Standard @BBL P2S",
+  "process_changes": {
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "parts": [
+   {
+    "name": "AN-P01 case body",
+    "source": "case/out/artnet-node-case_body.stl",
+    "qty": 1,
+    "size_mm": [
+     114.0,
+     77.0,
+     36.4
+    ],
+    "volume_cm3": 50.3,
+    "mesh": "PASS",
+    "nonmanifold": 0,
+    "watertight": true,
+    "slivers": 0,
+    "bodies": 1
+   },
+   {
+    "name": "AN-P02 case lid",
+    "source": "case/out/artnet-node-case_lid.stl",
+    "qty": 1,
+    "size_mm": [
+     114.0,
+     53.0,
+     13.4
+    ],
+    "volume_cm3": 18.6,
+    "mesh": "PASS",
+    "nonmanifold": 0,
+    "watertight": true,
+    "slivers": 0,
+    "bodies": 1
+   },
+   {
+    "name": "AN-P05 mount, Nano + ENC28J60",
+    "source": "case/out/artnet-node-case_mount-nano.stl",
+    "qty": 1,
+    "size_mm": [
+     86.3,
+     25.8,
+     33.7
+    ],
+    "volume_cm3": 5.1,
+    "mesh": "PASS",
+    "nonmanifold": 0,
+    "watertight": true,
+    "slivers": 0,
+    "bodies": 1
+   }
+  ],
+  "pieces": 3,
+  "parts_volume_cm3": 74.0,
+  "materials": {
+   "PLA": {
+    "material": "PLA",
+    "gbp_per_kg": 9.98,
+    "plates": [
+     {
+      "plate": 1,
+      "seconds": 10720,
+      "grams": 80.0,
+      "metres": 26.82,
+      "cost_gbp": 0.8
+     }
+    ],
+    "total": {
+     "seconds": 10720,
+     "grams": 80.0,
+     "metres": 26.82,
+     "cost_gbp": 0.8
+    },
+    "prime_tower": true
+   },
+   "PETG": {
+    "material": "PETG",
+    "gbp_per_kg": 7.27,
+    "plates": [
+     {
+      "plate": 1,
+      "seconds": 10954,
+      "grams": 80.1,
+      "metres": 26.01,
+      "cost_gbp": 0.58
+     }
+    ],
+    "total": {
+     "seconds": 10954,
+     "grams": 80.1,
+     "metres": 26.01,
+     "cost_gbp": 0.58
+    },
+    "prime_tower": true
+   }
+  },
+  "notes": []
+ }
+}
