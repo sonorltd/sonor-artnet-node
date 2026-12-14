@@ -5,7 +5,7 @@ from pathlib import Path
 H = Path(__file__).resolve().parent; O = H / "out"
 P = Path.home() / "Sonor Dropbox/Sonor Ltd/3D Print/07 Projects/sonor__artnet-node-case/print"
 B = {}
-for k in ("wt32", "p4", "nano"):
+for k in ("wt32", "p4"):
     m = json.loads((P / k / "metrics.json").read_text()); B[k] = m
     for p in m["parts"]: p["source"] = "case/out/" + Path(p["source"]).name
     for n in ("PETG", "PLA"): shutil.copyfile(P / k / f"artnet-node-case_{k}_{n}.3mf", O / f"artnet-node-case_{k}_{n}.3mf")
