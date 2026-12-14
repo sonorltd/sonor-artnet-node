@@ -1,10 +1,11 @@
 """Photo renders of the ArtNet Node case from out/artnet-node-case_<board>.glb (Blender, Cycles):
    /Applications/Blender.app/Contents/MacOS/Blender -b -P case/render.py
 Writes out/render-*.jpg. Run after build_case.py."""
-import bpy, math, sys
+import bpy, json, math, sys
 from mathutils import Vector
 from pathlib import Path
 OUT = Path(__file__).resolve().parent / "out"
+V = "_v" + json.loads((OUT / "case.json").read_text())["version"]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene; S.render.engine = "CYCLES"; S.cycles.samples = 96; S.cycles.use_denoising = True
 S.render.resolution_x, S.render.resolution_y = 1600, 1000; S.render.image_settings.file_format = "JPEG"; S.render.image_settings.quality = 88
@@ -22,11 +23,11 @@ light((.25, -.35, .45), .3, 9); light((-.4, .1, .35), .4, 6); light((.1, .45, .2
 cam = bpy.data.objects.new("c", bpy.data.cameras.new("c")); S.collection.objects.link(cam); S.camera = cam; cam.data.lens = 70; cam.data.clip_start = .01
 def load(k):
     for o in [o for o in bpy.data.objects if o.type == "MESH" and o.name != "Plane"]: bpy.data.objects.remove(o, do_unlink=True)
-    bpy.ops.import_scene.gltf(filepath=str(OUT / f"artnet-node-case_{k}.glb"))
+    bpy.ops.import_scene.gltf(filepath=str(OUT / f"artnet-node-case_{k}{V}.glb"))
     return {o.name.split(".")[0]: o for o in bpy.data.objects if o.type == "MESH" and o.name != "Plane"}
 def shot(name, pos, look=(0, 0, .018)):
     cam.location = pos; cam.rotation_euler = (Vector(look) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
-    S.render.filepath = str(OUT / f"render-{name}.jpg"); bpy.ops.render.render(write_still=True)
+    S.render.filepath = str(OUT / f"render-{name}{V}.jpg"); bpy.ops.render.render(write_still=True)
 for k in ("wt32", "p4"):
     o = load(k)
     if k == "wt32":
@@ -39,7 +40,7 @@ for k in ("wt32", "p4"):
         shot("body", (-.11, -.20, .29), (0, 0, .015))
 for o in [o for o in bpy.data.objects if o.type == "MESH" and o.name != "Plane"]: bpy.data.objects.remove(o, do_unlink=True)
 for i, k in enumerate(("wt32", "p4")):                       # the two mounts side by side
-    old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=str(OUT / f"artnet-node-case_{k}.glb"))
+    old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=str(OUT / f"artnet-node-case_{k}{V}.glb"))
     for o in [o for o in bpy.data.objects if o not in old]:
         if o.type != "MESH": continue
         if o.name.split(".")[0] != "mount": o.hide_render = True

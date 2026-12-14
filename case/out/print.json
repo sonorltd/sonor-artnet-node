@@ -1,6 +1,7 @@
 {
  "wt32": {
   "name": "artnet-node-case_wt32",
+  "version": "2.4.0",
   "slicer": "Bambu Studio CLI 2.9.2",
   "printer": "Bambu Lab P2S 0.4 nozzle",
   "plate": "Textured PEI",
@@ -13,7 +14,7 @@
   "parts": [
    {
     "name": "AN-P01 case body",
-    "source": "case/out/artnet-node-case_body.stl",
+    "source": "case/out/artnet-node-case_body_v2.4.0.stl",
     "qty": 1,
     "size_mm": [
      114.0,
@@ -29,7 +30,7 @@
    },
    {
     "name": "AN-P02 case lid",
-    "source": "case/out/artnet-node-case_lid.stl",
+    "source": "case/out/artnet-node-case_lid_v2.4.0.stl",
     "qty": 1,
     "size_mm": [
      114.0,
@@ -45,7 +46,7 @@
    },
    {
     "name": "AN-P03 mount, WT32-ETH01",
-    "source": "case/out/artnet-node-case_mount-wt32.stl",
+    "source": "case/out/artnet-node-case_mount-wt32_v2.4.0.stl",
     "qty": 1,
     "size_mm": [
      86.3,
@@ -69,14 +70,14 @@
     "plates": [
      {
       "plate": 1,
-      "seconds": 10719,
+      "seconds": 10718,
       "grams": 80.6,
       "metres": 27.03,
       "cost_gbp": 0.8
      }
     ],
     "total": {
-     "seconds": 10719,
+     "seconds": 10718,
      "grams": 80.6,
      "metres": 27.03,
      "cost_gbp": 0.8
@@ -108,6 +109,7 @@
  },
  "p4": {
   "name": "artnet-node-case_p4",
+  "version": "2.4.0",
   "slicer": "Bambu Studio CLI 2.9.2",
   "printer": "Bambu Lab P2S 0.4 nozzle",
   "plate": "Textured PEI",
@@ -120,7 +122,7 @@
   "parts": [
    {
     "name": "AN-P01 case body",
-    "source": "case/out/artnet-node-case_body.stl",
+    "source": "case/out/artnet-node-case_body_v2.4.0.stl",
     "qty": 1,
     "size_mm": [
      114.0,
@@ -136,7 +138,7 @@
    },
    {
     "name": "AN-P02 case lid",
-    "source": "case/out/artnet-node-case_lid.stl",
+    "source": "case/out/artnet-node-case_lid_v2.4.0.stl",
     "qty": 1,
     "size_mm": [
      114.0,
@@ -152,7 +154,7 @@
    },
    {
     "name": "AN-P04 mount, ESP32-P4-POE-ETH",
-    "source": "case/out/artnet-node-case_mount-p4.stl",
+    "source": "case/out/artnet-node-case_mount-p4_v2.4.0.stl",
     "qty": 1,
     "size_mm": [
      86.3,
@@ -168,7 +170,7 @@
    },
    {
     "name": "AN-P06 USB-C blank",
-    "source": "case/out/artnet-node-case_blank.stl",
+    "source": "case/out/artnet-node-case_blank_v2.4.0.stl",
     "qty": 1,
     "size_mm": [
      16.6,
@@ -212,14 +214,14 @@
     "plates": [
      {
       "plate": 1,
-      "seconds": 11077,
+      "seconds": 11076,
       "grams": 81.3,
       "metres": 26.41,
       "cost_gbp": 0.59
      }
     ],
     "total": {
-     "seconds": 11077,
+     "seconds": 11076,
      "grams": 81.3,
      "metres": 26.41,
      "cost_gbp": 0.59
