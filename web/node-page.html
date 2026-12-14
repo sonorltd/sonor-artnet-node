@@ -48,6 +48,11 @@ code{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;color:var(--gol
 <div class=panel><div class=ptt>IP address</div><label>Addressing</label><select name=d><option value=1 %D1%>DHCP (fall back to static below if none)</option><option value=0 %D0%>Static</option></select>
 <label>Static IP</label><input name=a value=%IP%><label>Subnet mask</label><input name=m value=%MASK%><label>Gateway</label><input name=g value=%GW%></div>
 <div class=btns><button>Save &amp; restart</button><button class=g formaction=/restart formmethod=post>Restart</button></div></form>
+<div class=btns id=lights hidden><span id=lt></span><button class=g type=button id=idb>Identify: flash the lights blue</button></div>
+<script>(()=>{const C={green:"#3cd25a",amber:"#f5aa28",red:"#ff5046",blue:"#4678ff",off:"#333"},E=i=>document.getElementById(i);
+async function t(){try{const s=await(await fetch("/status",{cache:"no-store"})).json();if(!s.pwr)return;E("lights").hidden=false;
+E("lt").innerHTML=["pwr","net","dmx"].map(k=>"<span style='margin-right:14px'><i style='display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:"+C[s[k]]+"'></i>"+k.toUpperCase()+"</span>").join("");setTimeout(t,2000)}catch(e){}}
+E("idb").onclick=()=>fetch("/identify",{method:"POST"}).catch(()=>{});t()})()</script>
 <div class=panel style="margin-top:14px"><div class=ptt>Status</div><pre>Link      : %LINK%
 IP        : %CURIP%  (%HOW%)
 Hostname  : %HOST%.local

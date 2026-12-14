@@ -85,6 +85,8 @@
   #define DMX_TX_PIN   17   // TXD2 pad on the WT32-ETH01
   #define DMX_DE_PIN   4    // IO4 pad
   #define LED_PIN      -1   // no free on-board LED
+  #define STATUS_PIN   14   // IO14 → 330 Ω → status lights (3 addressable LEDs: PWR, NET, DMX)
+  #define STATUS_RGBW  1    // 1 = SK6812 RGBW strip, 0 = WS2812B
   // LAN8720: addr 1, MDC 23, MDIO 18, power 16, clock in on GPIO0
 
 #elif SONOR_BOARD == BOARD_OLIMEX_POE || SONOR_BOARD == BOARD_LILYGO_POE
@@ -98,6 +100,10 @@
   #define DMX_TX_PIN   23   // same header pair as the Sonor C-Bus P4 build (TX 23 / 22) → MAX3485 DI
   #define DMX_DE_PIN   22   // → MAX3485 DE+RE
   #define LED_PIN      -1
+  #if SONOR_BOARD == BOARD_ESP32_P4_POE
+    #define STATUS_PIN   21   // GPIO21 → 330 Ω → status lights (3 addressable LEDs: PWR, NET, DMX)
+    #define STATUS_RGBW  1    // 1 = SK6812 RGBW strip, 0 = WS2812B
+  #endif
   // Ethernet: on-chip EMAC + the board's default RMII PHY (ETH_PHY_* from the core's variant) — ETH.begin() with no args
 
 #elif SONOR_BOARD == BOARD_ESP8266_WIFI

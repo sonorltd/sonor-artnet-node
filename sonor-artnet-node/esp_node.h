@@ -73,6 +73,7 @@ uint32_t      lastFrame = 0, frames = 0, restartAt = 0;
 char          hostname[24];
 
 #define SUBUNI ((cfg.subnet << 4) | cfg.universe)
+#include "status_leds.h"               // three status lights, on boards with STATUS_PIN
 
 // ───────────────────────── config ─────────────────────────
 static void loadConfig() {
@@ -153,7 +154,7 @@ static void netBegin() {
   uint32_t te = millis();
   while (millis() - te < 8000) {                              // wait for link + address
     if (ETH.linkUp() && ETH.localIP() != IPAddress(0, 0, 0, 0)) { ethUp = true; dhcpOk = cfg.dhcp; break; }
-    delay(100);
+    statusTick(); delay(100);
   }
   if (ethUp) return;
 #endif
@@ -163,7 +164,7 @@ static void netBegin() {
   if (!cfg.dhcp) WiFi.config(ipOf(cfg.ip), ipOf(cfg.gw), ipOf(cfg.mask), ipOf(cfg.gw));
   WiFi.begin(cfg.ssid, cfg.pass);
   uint32_t t0 = millis();
-  while (WiFi.status() != WL_CONNECTED && millis() - t0 < 15000) delay(100);
+  while (WiFi.status() != WL_CONNECTED && millis() - t0 < 15000) { statusTick(); delay(100); }
   if (WiFi.status() == WL_CONNECTED) { dhcpOk = cfg.dhcp; return; }
   startAP();
 }
@@ -206,7 +207,7 @@ static void handleArtnet() {
     if (len > 512) len = 512;
     if (len > (uint16_t)(got - 18)) len = got - 18;
     memcpy(dmx + 1, pkt + 18, len);
-    frames++;
+    frames++; statusFrame();
     if (LED_PIN >= 0) digitalWrite(LED_PIN, !digitalRead(LED_PIN));
   } else if (op == OP_POLL) {
     buildPollReply();
@@ -233,7 +234,7 @@ static void handleArtnet() {
   #define BOARD_NAME "WT32-ETH01 (Ethernet, WiFi fallback)"
   #define BOARD_ID   "wt32-eth01"
   #define WIRESPEC "{\"name\":\"WT32-ETH01\",\"power\":\"5V\",\"mcu\":{\"title\":\"WT32-ETH01\",\"pins\":[[\"5V\",\"5V\"],[\"GND\",\"GND\"],[\"IO17 (TXD2)\",\"DI\"],[\"IO4\",\"DE\"],[\"RX0\",\"U_TX\"],[\"TX0\",\"U_RX\"],[\"IO0\",\"U_BOOT\"]]},\"modules\":[{\"title\":\"USB-serial adapter (flashing only)\",\"pins\":[[\"TX\",\"U_TX\"],[\"RX\",\"U_RX\"],[\"GND\",\"GND\"],[\"5V\",\"5V\"]]}]}"
-  #define WIRING "5V -> MAX485 VCC   GND -> GND + XLR pin 1\nIO17 (TXD2) -> DI    IO4 -> DE+RE (tied)\nA -> XLR pin 3 (Data+)   B -> XLR pin 2 (Data-)\nFlash: USB-serial TX->RX0 RX->TX0, IO0 to GND at power-up"
+  #define WIRING "5V -> MAX485 VCC   GND -> GND + XLR pin 1\nIO17 (TXD2) -> DI    IO4 -> DE+RE (tied)\nA -> XLR pin 3 (Data+)   B -> XLR pin 2 (Data-)\nFlash: USB-serial TX->RX0 RX->TX0, IO0 to GND at power-up\nStatus lights (optional): IO14 -> 330R -> DIN, 5V -> 1N4001 -> 5V, GND"
 #elif SONOR_BOARD == BOARD_OLIMEX_POE
   #define BOARD_NAME "Olimex ESP32-POE (PoE Ethernet, WiFi fallback)"
   #define BOARD_ID   "olimex-esp32-poe"
@@ -253,7 +254,7 @@ static void handleArtnet() {
   #define BOARD_NAME "Waveshare ESP32-P4-POE-ETH (PoE Ethernet, WiFi via C6)"
   #define BOARD_ID   "esp32-p4-poe"
   #define WIRESPEC "{\"name\":\"ESP32-P4-POE-ETH\",\"power\":\"3V3\",\"max3485\":true,\"mcu\":{\"title\":\"ESP32-P4-POE-ETH\",\"pins\":[[\"3V3\",\"3V3\"],[\"GND\",\"GND\"],[\"GPIO23\",\"DI\"],[\"GPIO22\",\"DE\"]]},\"modules\":[]}"
-  #define WIRING "3V3 -> MAX3485 VCC   GND -> GND + XLR pin 1\nGPIO23 -> DI    GPIO22 -> DE+RE (tied)\nA -> XLR pin 3 (Data+)   B -> XLR pin 2 (Data-)\nPowered by PoE (802.3af). USB-C for flashing."
+  #define WIRING "3V3 -> MAX3485 VCC   GND -> GND + XLR pin 1\nGPIO23 -> DI    GPIO22 -> DE+RE (tied)\nA -> XLR pin 3 (Data+)   B -> XLR pin 2 (Data-)\nPowered by PoE (802.3af). USB-C for flashing.\nStatus lights (optional): GPIO21 -> 330R -> DIN, VSYS -> 1N4001 -> 5V, GND"
 #else
   #define BOARD_NAME "ESP8266 (WiFi)"
   #define BOARD_ID   "esp8266-wifi"
@@ -321,7 +322,7 @@ static void onUpdateDone() {
 static void onUpdateUpload() {
   HTTPUpload& up = web.upload();
   if (up.status == UPLOAD_FILE_START) {
-    otaOk = false;
+    otaOk = false; statusUpdating(true);
 #if defined(ESP32)
     Update.begin(UPDATE_SIZE_UNKNOWN);
 #else
@@ -331,9 +332,9 @@ static void onUpdateUpload() {
   } else if (up.status == UPLOAD_FILE_WRITE) {
     if (!Update.hasError()) Update.write(up.buf, up.currentSize);
   } else if (up.status == UPLOAD_FILE_END) {
-    otaOk = Update.end(true);
+    otaOk = Update.end(true); statusUpdating(false);
   } else if (up.status == UPLOAD_FILE_ABORTED) {
-    Update.end(false);
+    Update.end(false); statusUpdating(false);
   }
 }
 
@@ -341,6 +342,7 @@ static void onUpdateUpload() {
 void nodeSetup() {
   if (LED_PIN >= 0) { pinMode(LED_PIN, OUTPUT); digitalWrite(LED_PIN, HIGH); }
   if (DMX_DE_PIN >= 0) { pinMode(DMX_DE_PIN, OUTPUT); digitalWrite(DMX_DE_PIN, HIGH); }
+  statusBegin();
   loadConfig();
   memset(dmx, 0, sizeof(dmx));
   dmxBegin();
@@ -354,11 +356,14 @@ void nodeSetup() {
   web.on("/restart", HTTP_POST, onRestart);
   web.on("/version", HTTP_GET, onVersion);
   web.on("/update", HTTP_POST, onUpdateDone, onUpdateUpload);
+  statusRoutes();
   web.begin();
+  statusReady();
   if (LED_PIN >= 0) digitalWrite(LED_PIN, LOW);
 }
 
 void nodeLoop() {
+  statusTick();
   handleArtnet();
   web.handleClient();
 #if defined(ESP8266)

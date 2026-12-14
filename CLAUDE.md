@@ -32,6 +32,8 @@ page (Net/Sub-Net/Universe, DHCP/static, WiFi creds), settings in EEPROM. **Read
 - **OTA** (ESP builds): `/update` (multipart POST → `Update` lib, `onUpdateUpload`/`onUpdateDone` in `esp_node.h`) + `/version` JSON. The node page's Firmware panel does the work client-side: fetch `SITE/firmware/VERSION`, compare to `%FW%`, fetch `SITE/firmware/%BOARDID%/firmware.bin`, XHR-POST it to `/update`. GitHub Pages sends `Access-Control-Allow-Origin: *`, and http→https fetches aren't mixed-content-blocked, so this works from a plain-http node page. `BOARD_ID` per board in `esp_node.h` MUST equal the `firmware/<dir>` name in `build.sh`. ESP32 builds use `PartitionScheme=min_spiffs` (1.9 MB app slots) — never publish an ESP32 bin > 1.28 MB or pre-0.3.2 nodes can't take it over OTA. AVR: no OTA, page links to the site.
 - Master Hub card: `sonor-master/index.html` `data-app-key="artnet-node"` → `../STUDIO - ArtNet Node/index.html`; hosted URL in appUrls.
 
+- **Status lights** (WT32 IO14, Waveshare P4 GPIO21; `STATUS_PIN` in `config.h`): three addressable LEDs, PWR / NET / DMX, SK6812 RGBW (`STATUS_RGBW` 0 for WS2812B). What they show = `status_rules.h`, plain C++, tested by `test/status_rules_test.cpp` (build.sh runs it first). `status_leds.h` drives them, `GET /status`, `POST /identify`. Not yet tried on hardware.
+
 ## Rules
 - No `Serial.*` on AVR — the UART is the DMX line. Debug with the D3 LED. ESP builds use Serial2 (ESP32) / Serial1 (ESP8266) for DMX.
 - Any AVR change → re-run `build.sh 1` and check the byte count; 650 B of RAM headroom on the ENC28J60 build is the floor.
