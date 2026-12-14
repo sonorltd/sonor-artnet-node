@@ -69,16 +69,16 @@
     "plates": [
      {
       "plate": 1,
-      "seconds": 10514,
-      "grams": 79.9,
-      "metres": 26.8,
+      "seconds": 10518,
+      "grams": 80.0,
+      "metres": 26.81,
       "cost_gbp": 0.8
      }
     ],
     "total": {
-     "seconds": 10514,
-     "grams": 79.9,
-     "metres": 26.8,
+     "seconds": 10518,
+     "grams": 80.0,
+     "metres": 26.81,
      "cost_gbp": 0.8
     },
     "prime_tower": true
@@ -89,14 +89,14 @@
     "plates": [
      {
       "plate": 1,
-      "seconds": 10881,
+      "seconds": 10887,
       "grams": 80.0,
       "metres": 25.99,
       "cost_gbp": 0.58
      }
     ],
     "total": {
-     "seconds": 10881,
+     "seconds": 10887,
      "grams": 80.0,
      "metres": 25.99,
      "cost_gbp": 0.58
@@ -192,14 +192,14 @@
     "plates": [
      {
       "plate": 1,
-      "seconds": 10579,
+      "seconds": 10583,
       "grams": 80.9,
       "metres": 27.12,
       "cost_gbp": 0.81
      }
     ],
     "total": {
-     "seconds": 10579,
+     "seconds": 10583,
      "grams": 80.9,
      "metres": 27.12,
      "cost_gbp": 0.81
@@ -212,16 +212,16 @@
     "plates": [
      {
       "plate": 1,
-      "seconds": 10930,
+      "seconds": 10937,
       "grams": 81.0,
-      "metres": 26.29,
+      "metres": 26.3,
       "cost_gbp": 0.59
      }
     ],
     "total": {
-     "seconds": 10930,
+     "seconds": 10937,
      "grams": 81.0,
-     "metres": 26.29,
+     "metres": 26.3,
      "cost_gbp": 0.59
     },
     "prime_tower": true
@@ -299,14 +299,14 @@
     "plates": [
      {
       "plate": 1,
-      "seconds": 10449,
+      "seconds": 10452,
       "grams": 80.0,
       "metres": 26.83,
       "cost_gbp": 0.8
      }
     ],
     "total": {
-     "seconds": 10449,
+     "seconds": 10452,
      "grams": 80.0,
      "metres": 26.83,
      "cost_gbp": 0.8
@@ -319,16 +319,16 @@
     "plates": [
      {
       "plate": 1,
-      "seconds": 10811,
+      "seconds": 10819,
       "grams": 80.1,
-      "metres": 26.01,
+      "metres": 26.02,
       "cost_gbp": 0.58
      }
     ],
     "total": {
-     "seconds": 10811,
+     "seconds": 10819,
      "grams": 80.1,
-     "metres": 26.01,
+     "metres": 26.02,
      "cost_gbp": 0.58
     },
     "prime_tower": true

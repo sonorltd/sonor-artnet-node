@@ -1,6 +1,6 @@
-# ArtNet Node case (v2.2.0)
+# ArtNet Node case (v2.3.0)
 
-One printed case and lid for every shipped Art-Net node board, with a drop-in mount that changes with the board. Network and USB-C power at one end, **DMX on an RJ45** at the other, and an ear each side to screw it to a wall or cabinet. 114 × 53 × 39.2 mm (77 over the ears). One Sonor logo and wordmark, 17 mm high, is engraved 0.6 mm deep in the lid. The lid has no vents; the air inlets are low on one long side. No supports.
+One printed case and lid for every shipped Art-Net node board, with a drop-in mount that changes with the board. Network and USB-C power at one end, **DMX on an RJ45** at the other, and an ear each side to screw it to a wall or cabinet. 114 × 53 × 39.2 mm (77 over the ears). One Sonor logo and wordmark, 17 mm high, is engraved 0.6 mm deep in the lid. The lid has no vents; the air slots are low on one long side, four each side of the mounting ear and 4 mm clear of it. No supports.
 
 | Board | Mount | Power |
 |---|---|---|

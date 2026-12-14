@@ -1,5 +1,5 @@
 {
- "version": "2.2.0",
+ "version": "2.3.0",
  "boards": {
   "wt32": {
    "name": "WT32-ETH01",
@@ -348,7 +348,23 @@
   "out": 12.0,
   "t": 3.2,
   "slot": 4.5,
-  "run": 7.0
+  "run": 7.0,
+  "head": 9.5
+ },
+ "air": {
+  "x": [
+   40.1,
+   36.1,
+   32.1,
+   28.1,
+   73.9,
+   77.9,
+   81.9,
+   85.9
+  ],
+  "w": 1.8,
+  "z0": 5.2,
+  "z1": 11.2
  },
  "pz": 12.4,
  "t": 1.6,
@@ -758,6 +774,51 @@
    "rule": "Lid closed: no openings but the three screw holes",
    "ok": true,
    "got": "2.2 mm left under the engraving"
+  },
+  {
+   "rule": "Air slots clear of the mounting ears",
+   "ok": true,
+   "got": "4.0 mm"
+  },
+  {
+   "rule": "Air slots clear of the body, from outside in",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "WT32-ETH01: air slots open behind the wall",
+   "ok": true,
+   "got": "98 % open"
+  },
+  {
+   "rule": "Waveshare ESP32-P4-POE-ETH: air slots open behind the wall",
+   "ok": true,
+   "got": "98 % open"
+  },
+  {
+   "rule": "Arduino Nano + ENC28J60 shield: air slots open behind the wall",
+   "ok": true,
+   "got": "98 % open"
+  },
+  {
+   "rule": "Mounting screw head and driver (front ear) clear of the case",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Mounting slot (front ear) clear of everything",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Mounting screw head and driver (back ear) clear of the case",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Mounting slot (back ear) clear of everything",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
   },
   {
    "rule": "Engraved logo strokes are at least 0.8 wide",
