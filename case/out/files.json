@@ -1,87 +1,77 @@
 [
  {
   "path": "build_case.py",
-  "bytes": 32010,
-  "sha": "927f6328d206eee8"
+  "bytes": 32141,
+  "sha": "dab61d903673cbd9"
  },
  {
-  "path": "out/artnet-node-case_blank.stl",
+  "path": "out/artnet-node-case_blank_v2.4.0.stl",
   "bytes": 13884,
   "sha": "b34d04bcab8deb93"
  },
  {
-  "path": "out/artnet-node-case_body.stl",
+  "path": "out/artnet-node-case_body_v2.4.0.stl",
   "bytes": 515284,
   "sha": "92970d24812f84e6"
  },
  {
-  "path": "out/artnet-node-case_lid.stl",
+  "path": "out/artnet-node-case_lid_v2.4.0.stl",
   "bytes": 390684,
   "sha": "6ad2a3292d6e2d0f"
  },
  {
-  "path": "out/artnet-node-case_mount-p4.stl",
+  "path": "out/artnet-node-case_mount-p4_v2.4.0.stl",
   "bytes": 17684,
   "sha": "5ef453d6bcee4a8e"
  },
  {
-  "path": "out/artnet-node-case_mount-wt32.stl",
+  "path": "out/artnet-node-case_mount-wt32_v2.4.0.stl",
   "bytes": 17684,
   "sha": "cf5ca8fd3e09efa1"
  },
  {
-  "path": "out/artnet-node-case_p4.glb",
+  "path": "out/artnet-node-case_p4_v2.4.0.3mf",
+  "bytes": 229143,
+  "sha": "0ee3b9dd3e3d50c2"
+ },
+ {
+  "path": "out/artnet-node-case_p4_v2.4.0.glb",
   "bytes": 1001012,
   "sha": "fa45993be743205f"
  },
  {
-  "path": "out/artnet-node-case_p4_PETG.3mf",
-  "bytes": 229137,
-  "sha": "6444aaaed6c38243"
+  "path": "out/artnet-node-case_wt32_v2.4.0.3mf",
+  "bytes": 227406,
+  "sha": "b7185d8eee714d5a"
  },
  {
-  "path": "out/artnet-node-case_p4_PLA.3mf",
-  "bytes": 229146,
-  "sha": "7a52ee1513eff7fe"
- },
- {
-  "path": "out/artnet-node-case_wt32.glb",
+  "path": "out/artnet-node-case_wt32_v2.4.0.glb",
   "bytes": 1466284,
   "sha": "e7ba3c7042c971fc"
  },
  {
-  "path": "out/artnet-node-case_wt32_PETG.3mf",
-  "bytes": 227399,
-  "sha": "75e805c78257b766"
- },
- {
-  "path": "out/artnet-node-case_wt32_PLA.3mf",
-  "bytes": 227405,
-  "sha": "d5fb05685b744851"
- },
- {
-  "path": "out/fit-report.md",
+  "path": "out/fit-report_v2.4.0.md",
   "bytes": 6580,
   "sha": "9a30370d7f61231d"
  },
  {
-  "path": "out/sheets/E-01_wiring.svg",
+  "path": "out/sheets/E-01_wiring_v2.4.0.svg",
   "bytes": 19688,
   "sha": "0af46cfc94d082e5"
  },
  {
-  "path": "out/sheets/G-01_general-arrangement.svg",
+  "path": "out/sheets/G-01_general-arrangement_v2.4.0.svg",
   "bytes": 45478,
   "sha": "ef6eca52b365eeee"
  },
  {
-  "path": "out/sheets/X-01_inside-layout-and-section.svg",
+  "path": "out/sheets/X-01_inside-layout-and-section_v2.4.0.svg",
   "bytes": 61302,
   "sha": "1bd3892c1d250747"
  },
  {
   "path": "sheets.py",
-  "bytes": 17926,
-  "sha": "0e3b4286b18313cf"
+  "bytes": 17939,
+  "sha": "1726a0bfb5028493"
  }
 ]

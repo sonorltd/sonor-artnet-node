@@ -63,9 +63,11 @@ Both affect **logger mode** only, not normal DMX output.
 
 ## Print
 
-Bambu Lab P2S, 0.4 nozzle, Textured PEI, 0.20mm Standard, 4 walls, 40 % gyroid, no supports. Body floor down, lid face down, mount flat. PETG for the finished case, PLA only to try the fit. Figures are on the Build tab, sliced by Bambu Studio.
+Bambu Lab P2S, 0.4 nozzle, Textured PEI, 0.20mm Standard, 4 walls, 40 % gyroid, no supports. Body floor down, lid face down, mount flat. One 3MF per board, set to PLA, which is what the first one is printed in. For PETG, pick it in Bambu Studio and slice again; PETG copes better with a hot place. Figures are on the Build tab, sliced by Bambu Studio.
 
 ## Rebuild
+
+Every output file name carries the version (`VERSION` in `build_case.py`), drawings and pictures too. Clear the old version out of `out/` first; it stays in git history.
 
 `build_case.py` (geometry, fit check), `sheets.py` (drawings), `render.py` (pictures, Blender), `make_pack.py` in Dropbox (slicing), then `site-data.py`. Never edit anything in `out/` by hand. The USB-C breakout model in `ref/` is Adafruit's own.
 

@@ -4,8 +4,8 @@
     uv run --with trimesh --with numpy --with scipy --with networkx --with manifold3d --with shapely --with mapbox-earcut \
            --with matplotlib python -I case/build_case.py
 
-Writes out/*.stl (as printed), out/artnet-node-case_<board>.glb (assembled, with the bought parts), out/case.json (every size the
-page and the sheets use) and out/fit-report.md, then exits 1 unless the mesh gate and every fit rule PASS for every board.
+Writes out/*.stl (as printed), out/artnet-node-case_<board>_v<version>.glb (assembled, with the bought parts), out/case.json (every size the
+page and the sheets use) and out/fit-report_v<version>.md, then exits 1 unless the mesh gate and every fit rule PASS for every board.
 mm. x = 0 is the network end, x = L the DMX end; z = 0 is the bed side of the body. Every board's RJ45 sits at the same y and z,
 so the body and lid never change: a new board only needs a row in BOARDS.
 """
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np, trimesh, manifold3d as m3
 from manifold3d import Manifold, CrossSection
 
-VERSION = "2.4.0"
+VERSION = "2.4.0"                                     # in every output file name
 HERE = Path(__file__).resolve().parent; OUT = HERE / "out"; OUT.mkdir(exist_ok=True)
 Q = 72                                                # facets on every circle
 
@@ -350,8 +350,8 @@ def main():
         t = tri(p)
         if rot: t.apply_transform(trimesh.transformations.rotation_matrix(np.pi, [1, 0, 0]))
         if rot is None: t.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))           # blank lies on its back face
-        t.apply_translation(-t.bounds[0]); t.export(OUT / f"artnet-node-case_{n}.stl")
-        g = gate(trimesh.load(OUT / f"artnet-node-case_{n}.stl"))
+        t.apply_translation(-t.bounds[0]); t.export(OUT / f"artnet-node-case_{n}_v{VERSION}.stl")
+        g = gate(trimesh.load(OUT / f"artnet-node-case_{n}_v{VERSION}.stl"))
         ok = g["nonmanifold"] == 0 and g["watertight"] and g["bodies"] == 1 and max(t.extents[:2]) <= 250
         mesh[n] = dict(no=no, title=title, size=[round(float(v), 1) for v in t.extents], cm3=round(p.volume() / 1000, 1), **g)
         rule(f"Mesh gate: {n}", ok, f"{g}")
@@ -362,7 +362,7 @@ def main():
                 usb=dict(USB, x=UX, yb=UYB, z=UZ, yc=UYC, zc=UZC, open=USBO), rj=dict(RJ, y=RJY, notch=NOTCH, z0=PZ + 1.1, z1=JT + .6), boss=BOSS, status=STAT, logo=LOGO, name=NAME, insert=INS, ears=EARS, air=AIR,
                 pz=PZ, t=T, zt=ZT, mesh=mesh, fit=[dict(rule=a, ok=b, got=c) for a, b, c in rows], result="PASS" if ok else "FAIL")
     (OUT / "case.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
-    (OUT / "fit-report.md").write_text(f"# ArtNet Node case v{VERSION}: fit report\n\n**{data['result']}**\n\n| Rule | Result | Measured |\n|---|---|---|\n" +
+    (OUT / f"fit-report_v{VERSION}.md").write_text(f"# ArtNet Node case v{VERSION}: fit report\n\n**{data['result']}**\n\n| Rule | Result | Measured |\n|---|---|---|\n" +
                                        "".join(f"| {a} | {'PASS' if b else 'FAIL'} | {c} |\n" for a, b, c in rows), encoding="utf-8")
     for a, b, c in rows:
         if not b: print("FAIL", a, "·", c)
@@ -390,7 +390,7 @@ def write_glb(k, bd, ld, mt, buy, bl):
     put("dmx_rj45", tri(add(buy["RJ45 keystone jack"]) - hole), (150, 152, 158))
     put("usb_c", tri(bl), (200, 150, 60)) if k == "p4" else put("usb_c", usb_mesh(), (150, 154, 165), .5, .4)
     put("screws", tri(add([Manifold.cylinder(1.7, 1.5, 3.0, Q).translate([a, c, H - 1.75]) for a, c in BOSS])), (150, 150, 156), .8, .45)
-    s.export(OUT / f"artnet-node-case_{k}.glb")
+    s.export(OUT / f"artnet-node-case_{k}_v{VERSION}.glb")
 
 
 if __name__ == "__main__":

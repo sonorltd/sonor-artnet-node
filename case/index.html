@@ -95,7 +95,7 @@
 <section class="pane" id="overview">
   <header class="lead"><h1>Art-Net Node case</h1>
   <p class="sub">One case and lid for both node boards, with a drop-in mount that changes with the board. Network and 5 V USB-C at one end, DMX on an RJ45 and three status lights at the other, and an ear each side to screw it down. It prints without supports. <a href="../">Back to the node page</a> for firmware and flashing.</p></header>
-  <model-viewer id="mv" src="out/artnet-node-case_wt32.glb" camera-controls shadow-intensity="0.7" exposure="1.15" camera-orbit="40deg 62deg 0.34m" alt="3D model of the case with every bought part in place"></model-viewer>
+  <model-viewer id="mv" camera-controls shadow-intensity="0.7" exposure="1.15" camera-orbit="40deg 62deg 0.34m" alt="3D model of the case with every bought part in place"></model-viewer>
   <div class="row" style="margin:12px 0"><button class="btn ghost" id="lid" aria-pressed="false">Lift the lid off</button><button class="btn ghost" id="net" type="button">Network end</button><button class="btn ghost" id="dmx" type="button">DMX end</button></div>
   <div class="tiles" id="tiles"></div>
   <div class="note bad"><b>Never plug the DMX socket into a network switch.</b> It is the same RJ45 as the network socket, so the lid is marked.</div>
@@ -116,7 +116,7 @@
   <h2>Parts</h2><p class="sub" id="pnote"></p><div class="scroll"><table id="ptab"></table></div>
   <div class="row" style="margin-top:14px"><button class="btn" id="csv">Download CSV</button></div>
 </section>
-<section class="pane" id="files" hidden><h2>Files</h2><p class="sub">Open the PETG 3MF for your board in Bambu Studio to print. The sliced files and print history are in Dropbox: 3D Print, 07 Projects, sonor__artnet-node-case.</p><div class="scroll"><table id="ftab"></table></div></section>
+<section class="pane" id="files" hidden><h2>Files</h2><p class="sub">Open the 3MF for your board in Bambu Studio. It is set to PLA; pick another filament there if you want one, then slice and print. The print history is in Dropbox: 3D Print, 07 Projects, sonor__artnet-node-case.</p><div class="scroll"><table id="ftab"></table></div></section>
 <section class="pane" id="docs" hidden><div id="doc"></div></section>
 <footer>Made by <code>case/build_case.py</code>, <code>sheets.py</code> and <code>render.py</code>. USB-C breakout model by Adafruit.</footer>
 </div>

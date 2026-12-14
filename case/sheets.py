@@ -32,7 +32,7 @@ def view(m, how):
     if how == "end": m = m.rotate([0, 0, -90]).rotate([-90, 0, 0])
     return m.project()
 def frame(code, title, sub, w, h, body, legend=(), notes=(), tag="all"):
-    (OUT / f"{code}_{title.lower().replace(' ', '-').replace(',', '')}.svg").write_text(
+    (OUT / f"{code}_{title.lower().replace(' ', '-').replace(',', '')}_v{C.VERSION}.svg").write_text(
         SH.frame(code, title, sub, w, h, "".join(body), tag=tag, tag_label="board", legend=legend, notes=notes, gen=C.VERSION,
                  project="STUDIO · ARTNET NODE", generator="case/sheets.py"), encoding="utf-8")
 
