@@ -43,8 +43,9 @@ def general():
     ox, oy = 70, 40 + (B + E) * K
     plan = lambda x, y: (ox + x * K, oy - y * K)
     s += [path(view(b, "plan"), plan, SH.FRAME), path(view(l, "plan"), plan, SH.BOX)]
-    for t, h, x, y, r in (("NETWORK", 3.2, 7.2, C.RJY, -90), ("5 V", 3.2, 7.2, 44.3, -90), ("DMX OUT", 3.2, L - 13.4, C.KY, 90), ("ART-NET NODE", 3.6, 78, B / 2, 90)):
+    for t, h, x, y, r in (("NETWORK", 3.2, 7.2, C.RJY, -90), ("5 V", 3.2, 7.2, 44.3, -90), ("DMX OUT", 3.2, L - 13.4, C.KY, 90), ("ART-NET NODE", C.NAME["h"], C.NAME["x"], C.NAME["y"], 0)):
         s.append(path(C.text_cs(t, h, x, y, r), plan, GOLD, "none", 0))
+    lg = C.LOGO; s.append(path(C.logo_cs().translate([lg["x"], lg["y"]]), plan, GOLD, "none", 0))
     for x, y in C.BOSS: s += [circ(plan, x, y, 3.4, SH.TX2), circ(plan, x, y, 1.7, SH.TX2)]
     s.append(SH.dim_h(*[plan(x, 0)[0] for x in (0, L)], plan(0, -E)[1] + 34, f"{L:g}", ext_from=plan(0, 0)[1]))
     s.append(SH.dim_v(plan(0, 0)[0] - 18, plan(0, B)[1], plan(0, 0)[1], f"{B:.0f}", ext_from=plan(0, 0)[0]))
@@ -55,7 +56,6 @@ def general():
     side = lambda x, z: (ox + x * K, sy - z * K)
     s += [path(view(b, "side"), side, SH.FRAME), rect(side, 0, C.ZT, L, H, SH.TX2, SH.BOX)]
     for i in range(8): s.append(rect(side, 21 + 4 * i, 5.2, 22.8 + 4 * i, 11.2, SH.TX2, SH.BG, .8))
-    lg = C.LOGO; s.append(path(C.logo_cs().translate([lg["x"], lg["z"]]), side, GOLD, "none", 0))
     s.append(SH.dim_v(side(0, 0)[0] - 18, side(0, H)[1], side(0, 0)[1], f"{H:.1f}", ext_from=side(0, 0)[0]))
     s.append(lab(side(L / 2, 0)[0], side(0, 0)[1] + 34, "SIDE", "h"))
     ex = plan(L, 0)[0] + 270
@@ -79,8 +79,8 @@ def general():
     s.append(SH.dim_h(t1(B + E, 0)[0], t1(-E, 0)[0], 40 + H * K + 76, f"{B + 2 * E:.0f} over the ears", ext_from=40 + H * K))
     end("DMX END", sy, False, dmx)
     frame("G-01", "General arrangement", "Outside sizes in mm, all views to one scale · the same body and lid for every board", int(ex + (B + 2 * E) * K + 150), int(sy + 60), s,
-          legend=[("box", SH.FRAME, "AN-P01 body", None), ("box", SH.BOX, "AN-P02 lid", None), ("box", CUT, "bought part", None), ("line", GOLD, "opening printed in the case", None)],
-          notes=[f"Sonor logo and wordmark raised {C.LOGO['out']} on both long sides, {C.LOGO['h']:g} high.", "Fixing slots Ø4.5 × 11.5 long, one each side. Walls 2.5, floor 2.4, lid 2.8. The 5 V opening is 7.6 × 13.4 for a USB-C plug's moulding; the PoE node closes it with AN-P06."])
+          legend=[("box", SH.FRAME, "AN-P01 body", None), ("box", SH.BOX, "AN-P02 lid", None), ("box", CUT, "bought part", None), ("line", GOLD, "engraving and openings", None)],
+          notes=[f"Sonor logo and wordmark engraved {C.LOGO['deep']} deep in the lid, {C.LOGO['h']:g} high. No vents in the lid.", "Fixing slots Ø4.5 × 11.5 long, one each side. Walls 2.5, floor 2.4, lid 2.8. The 5 V opening is 7.6 × 13.4 for a USB-C plug's moulding; the PoE node closes it with AN-P06."])
 
 
 def board_marks(k, t, sec=False):
