@@ -1,5 +1,5 @@
 {
- "version": "2.3.0",
+ "version": "2.4.0",
  "boards": {
   "wt32": {
    "name": "WT32-ETH01",
@@ -97,6 +97,12 @@
      0,
      4.5,
      0,
+     5.4
+    ],
+    [
+     0,
+     4.5,
+     15.6,
      21.0
     ]
    ],
@@ -123,6 +129,29 @@
     ]
    ],
    "ov": 1.8,
+   "under": [
+    [
+     0.2,
+     4.9,
+     6.0,
+     15.0,
+     4.0
+    ],
+    [
+     15.5,
+     20.5,
+     -0.8,
+     21.8,
+     1.6
+    ],
+    [
+     62.4,
+     68.6,
+     4.2,
+     17.3,
+     2.0
+    ]
+   ],
    "top": [
     [
      22.3,
@@ -155,82 +184,7 @@
      25.8,
      33.7
     ],
-    "cm3": 4.9,
-    "nonmanifold": 0,
-    "watertight": true,
-    "bodies": 1
-   }
-  },
-  "nano": {
-   "name": "Arduino Nano + ENC28J60 shield",
-   "part": "AN-P05",
-   "l": 67.0,
-   "w": 18.0,
-   "jc": 9.0,
-   "x0": 2.72,
-   "over": 0,
-   "jl": 21.5,
-   "pins": [
-    22.0,
-    63.0
-   ],
-   "drop": 8.54,
-   "slack": 1.0,
-   "front": [
-    [
-     0,
-     4.5,
-     0,
-     18.0
-    ]
-   ],
-   "rear": [
-    [
-     5.0,
-     4.5,
-     13.5
-    ]
-   ],
-   "lips": [
-    [
-     5.0,
-     13.0
-    ]
-   ],
-   "ov": 2.6,
-   "top": [
-    [
-     22.0,
-     63.0,
-     0,
-     2.6,
-     8.5
-    ],
-    [
-     22.0,
-     63.0,
-     15.4,
-     18.0,
-     8.5
-    ],
-    [
-     21.6,
-     65.2,
-     0,
-     18.0,
-     null
-    ]
-   ],
-   "y0": 6.58,
-   "mount": {
-    "no": "AN-P05",
-    "title": "mount, Arduino Nano + ENC28J60 shield",
-    "size": [
-     86.3,
-     25.8,
-     33.7
-    ],
-    "cm3": 5.1,
+    "cm3": 4.6,
     "nonmanifold": 0,
     "watertight": true,
     "bodies": 1
@@ -324,6 +278,25 @@
    46.519999999999996
   ]
  ],
+ "status": {
+  "n": 3,
+  "pitch": 6.944444444444445,
+  "y": 20.4,
+  "z": 11.5,
+  "w": 12.0,
+  "t": 2.1,
+  "sw": 12.4,
+  "st": 2.5,
+  "lip": 2.7,
+  "hole": 3.0,
+  "labels": [
+   "DMX",
+   "NET",
+   "PWR"
+  ],
+  "lh": 3.4,
+  "ly": 10.6
+ },
  "logo": {
   "h": 17.0,
   "x": 57.0,
@@ -378,7 +351,7 @@
     77.0,
     36.4
    ],
-   "cm3": 50.0,
+   "cm3": 50.6,
    "nonmanifold": 0,
    "watertight": true,
    "bodies": 1
@@ -417,20 +390,7 @@
     25.8,
     33.7
    ],
-   "cm3": 4.9,
-   "nonmanifold": 0,
-   "watertight": true,
-   "bodies": 1
-  },
-  "mount-nano": {
-   "no": "AN-P05",
-   "title": "mount, Arduino Nano + ENC28J60 shield",
-   "size": [
-    86.3,
-    25.8,
-    33.7
-   ],
-   "cm3": 5.1,
+   "cm3": 4.6,
    "nonmanifold": 0,
    "watertight": true,
    "bodies": 1
@@ -452,6 +412,16 @@
  "fit": [
   {
    "rule": "Body clear of the lid",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Status light strip clear of the body",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Status light strip clear of the lid",
    "ok": true,
    "got": "0.000 mm³ overlap"
   },
@@ -496,6 +466,26 @@
    "got": "0.000 mm³ overlap"
   },
   {
+   "rule": "Status light strip clear of RS-485 module",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Status light strip clear of Jumper plugs",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Status light strip clear of RJ45 keystone jack",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Status light strip clear of USB-C board",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
    "rule": "RS-485 module clear of RJ45 keystone jack",
    "ok": true,
    "got": "0.000 mm³ overlap"
@@ -531,6 +521,11 @@
    "got": "0.000 mm³ in the way"
   },
   {
+   "rule": "Status light strip drops straight in from above",
+   "ok": true,
+   "got": "0.000 mm³ in the way"
+  },
+  {
    "rule": "USB-C blank clear of the body",
    "ok": true,
    "got": "0.000 mm³ overlap"
@@ -562,6 +557,11 @@
   },
   {
    "rule": "WT32-ETH01: board clear of the lid",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "WT32-ETH01: board and mount clear of Status light strip",
    "ok": true,
    "got": "0.000 mm³ overlap"
   },
@@ -641,6 +641,11 @@
    "got": "0.000 mm³ overlap"
   },
   {
+   "rule": "Waveshare ESP32-P4-POE-ETH: board and mount clear of Status light strip",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
    "rule": "Waveshare ESP32-P4-POE-ETH: board and mount clear of RS-485 module",
    "ok": true,
    "got": "0.000 mm³ overlap"
@@ -678,7 +683,7 @@
   {
    "rule": "Waveshare ESP32-P4-POE-ETH: board sits on its shelves",
    "ok": true,
-   "got": "118 mm² held"
+   "got": "73 mm² held"
   },
   {
    "rule": "Waveshare ESP32-P4-POE-ETH: lips stop the back edge lifting",
@@ -687,81 +692,6 @@
   },
   {
    "rule": "Waveshare ESP32-P4-POE-ETH: RJ45 reachable from outside",
-   "ok": true,
-   "got": "2.7 mm inside the face"
-  },
-  {
-   "rule": "Arduino Nano + ENC28J60 shield: mount clear of the body",
-   "ok": true,
-   "got": "0.000 mm³ overlap"
-  },
-  {
-   "rule": "Arduino Nano + ENC28J60 shield: mount clear of the lid",
-   "ok": true,
-   "got": "0.000 mm³ overlap"
-  },
-  {
-   "rule": "Arduino Nano + ENC28J60 shield: board clear of its mount",
-   "ok": true,
-   "got": "0.000 mm³ overlap"
-  },
-  {
-   "rule": "Arduino Nano + ENC28J60 shield: board clear of the body",
-   "ok": true,
-   "got": "0.000 mm³ overlap"
-  },
-  {
-   "rule": "Arduino Nano + ENC28J60 shield: board clear of the lid",
-   "ok": true,
-   "got": "0.000 mm³ overlap"
-  },
-  {
-   "rule": "Arduino Nano + ENC28J60 shield: board and mount clear of RS-485 module",
-   "ok": true,
-   "got": "0.000 mm³ overlap"
-  },
-  {
-   "rule": "Arduino Nano + ENC28J60 shield: board and mount clear of Jumper plugs",
-   "ok": true,
-   "got": "0.000 mm³ overlap"
-  },
-  {
-   "rule": "Arduino Nano + ENC28J60 shield: board and mount clear of RJ45 keystone jack",
-   "ok": true,
-   "got": "0.000 mm³ overlap"
-  },
-  {
-   "rule": "Arduino Nano + ENC28J60 shield: board and mount clear of USB-C board",
-   "ok": true,
-   "got": "0.000 mm³ overlap"
-  },
-  {
-   "rule": "Arduino Nano + ENC28J60 shield: board tilts into its mount",
-   "ok": true,
-   "got": "0.000 mm³ at the worst angle"
-  },
-  {
-   "rule": "Arduino Nano + ENC28J60 shield: board drops straight in from above",
-   "ok": true,
-   "got": "0.000 mm³ in the way"
-  },
-  {
-   "rule": "Arduino Nano + ENC28J60 shield: mount drops straight in from above",
-   "ok": true,
-   "got": "0.000 mm³ in the way"
-  },
-  {
-   "rule": "Arduino Nano + ENC28J60 shield: board sits on its shelves",
-   "ok": true,
-   "got": "126 mm² held"
-  },
-  {
-   "rule": "Arduino Nano + ENC28J60 shield: lips stop the back edge lifting",
-   "ok": true,
-   "got": "caught within 1.2 mm"
-  },
-  {
-   "rule": "Arduino Nano + ENC28J60 shield: RJ45 reachable from outside",
    "ok": true,
    "got": "2.7 mm inside the face"
   },
@@ -796,11 +726,6 @@
    "got": "98 % open"
   },
   {
-   "rule": "Arduino Nano + ENC28J60 shield: air slots open behind the wall",
-   "ok": true,
-   "got": "98 % open"
-  },
-  {
    "rule": "Mounting screw head and driver (front ear) clear of the case",
    "ok": true,
    "got": "0.000 mm³ overlap"
@@ -817,6 +742,21 @@
   },
   {
    "rule": "Mounting slot (back ear) clear of everything",
+   "ok": true,
+   "got": "0.000 mm³ overlap"
+  },
+  {
+   "rule": "Status light strip cannot fall inwards",
+   "ok": true,
+   "got": "111 mm³ of lip behind it"
+  },
+  {
+   "rule": "A 10 mm wide strip is held too",
+   "ok": true,
+   "got": "14 mm³ of lip behind it"
+  },
+  {
+   "rule": "Light from the three LEDs clear of the end wall",
    "ok": true,
    "got": "0.000 mm³ overlap"
   },
@@ -877,11 +817,6 @@
   },
   {
    "rule": "Mesh gate: mount-p4",
-   "ok": true,
-   "got": "{'nonmanifold': 0, 'watertight': True, 'bodies': 1}"
-  },
-  {
-   "rule": "Mesh gate: mount-nano",
    "ok": true,
    "got": "{'nonmanifold': 0, 'watertight': True, 'bodies': 1}"
   },

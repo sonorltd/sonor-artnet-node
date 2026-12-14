@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ArtNet Node case v2.3.0: one printed case and lid for every shipped node board, a drop-in mount per board, RJ45 in and RJ45 out.
+"""ArtNet Node case v2.4.0: one printed case and lid for every shipped node board, a drop-in mount per board, RJ45 in and RJ45 out.
 
     uv run --with trimesh --with numpy --with scipy --with networkx --with manifold3d --with shapely --with mapbox-earcut \
            --with matplotlib python -I case/build_case.py
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np, trimesh, manifold3d as m3
 from manifold3d import Manifold, CrossSection
 
-VERSION = "2.3.0"
+VERSION = "2.4.0"
 HERE = Path(__file__).resolve().parent; OUT = HERE / "out"; OUT.mkdir(exist_ok=True)
 Q = 72                                                # facets on every circle
 
@@ -36,11 +36,9 @@ BOARDS = {
                  front=[(0, 6.5, 0, 3.4), (0, 6.5, 21.92, 25.32)], rear=[(7.4, 0, 2.7), (7.4, 22.62, 25.32)], lips=[(0, 2.9), (22.42, 25.32)], ov=1.8,
                  top=[(29.4, 54.88, 3.66, 21.66, 3.2)]),
     "p4": dict(name="Waveshare ESP32-P4-POE-ETH", part="AN-P04", l=78.0, w=21.0, jc=9.56, x0=W + 0.2, over=0, jl=22.26, pins=(23.8, 74.6), drop=8.54, slack=.4,
-               front=[(0, 4.5, 0, 21.0)], rear=[(3.0, 0, 4.0), (3.0, 17.0, 21.0)], lips=[(0, 3.6), (17.4, 21.0)], ov=1.8,
+               front=[(0, 4.5, 0, 5.4), (0, 4.5, 15.6, 21.0)], rear=[(3.0, 0, 4.0), (3.0, 17.0, 21.0)], lips=[(0, 3.6), (17.4, 21.0)], ov=1.8,
+               under=[(0.2, 4.9, 6.0, 15.0, 4.0), (15.5, 20.5, -.8, 21.8, 1.6), (62.4, 68.6, 4.2, 17.3, 2.0)],          # speaker socket, BOOT and RESET, SD card: Waveshare's own photo, scaled
                top=[(22.3, 54.5, 0, 21.0, 18.0), (54.5, 72.0, 3.0, 18.0, 6.0), (70.5, 79.2, 6.0, 15.0, 3.4)]),
-    "nano": dict(name="Arduino Nano + ENC28J60 shield", part="AN-P05", l=67.0, w=18.0, jc=9.0, x0=W + 0.2, over=0, jl=21.5, pins=(22.0, 63.0), drop=8.54, slack=1.0,
-                 front=[(0, 4.5, 0, 18.0)], rear=[(5.0, 4.5, 13.5)], lips=[(5.0, 13.0)], ov=2.6,
-                 top=[(22.0, 63.0, 0, 2.6, 8.5), (22.0, 63.0, 15.4, 18.0, 8.5), (21.6, 65.2, 0, 18.0, None)]),
 }
 for _b in BOARDS.values(): _b["y0"] = RJY - _b["jc"]
 
@@ -62,6 +60,7 @@ BR = 4.2
 ENG = 0.6                                             # depth of everything engraved in the lid
 LOGO = dict(h=17.0, x=L / 2, y=30.8, deep=ENG)        # Sonor logo and wordmark, one, engraved in the lid
 NAME = dict(h=3.6, x=L / 2, y=15.4)
+STAT = dict(n=3, pitch=1000 / 144, y=20.4, z=11.5, w=12.0, t=2.1, sw=12.4, st=2.5, lip=2.7, hole=3.0, labels=('DMX', 'NET', 'PWR'), lh=3.4, ly=10.6)      # status lights: 3 LEDs cut from a 144 per metre strip, lowest first
 EARS = dict(x=57.0, l=24.0, out=12.0, t=3.2, slot=4.5, run=7.0, head=9.5)      # head = widest screw head or washer
 AIR = dict(x=[EARS['x'] + s * (EARS['l'] / 2 + 4.9 + i * 4) for s in (-1, 1) for i in range(4)], w=1.8, z0=5.2, z1=11.2)   # low air slots, four each side of the ear
 
@@ -162,6 +161,8 @@ def body():
     solids += [box(W - 1, UX + USB["d"] + 2.4, UYB - 3.6, UYB + 1.9, FL - 1, UZ - 0.1),
                box(UX + USB["d"] + 0.25, UX + USB["d"] + 2.4, UYB - 3.0, UYB + 1.4, FL - 1, UZ + 3.4),
                box(W - 1, UX + 4.8, UYB - 3.6, UYB + 1.9, FL - 1, UZ + 3.1) - box(W - 2, UX + 6, UYB - USB["t"] - 0.12, UYB + 0.13, UZ - 0.1, UZ + 9)]
+    g = STAT; ix = L - EW; z0 = g["z"] - g["pitch"] / 2 - .1; z1 = z0 + g["n"] * g["pitch"] - 3; y0, y1 = g["y"] - g["sw"] / 2, g["y"] + g["sw"] / 2      # slot for the status light strip
+    solids += [box(ix - g["st"] - 1.5, ix + 1, y0 - 1.6, y1 + 1.6, FL - 1, z1) - box(ix - g["st"], ix, y0, y1, z0, 60) - box(0, ix - g["st"] + .01, y0 + g["lip"], y1 - g["lip"], z0, 60)]
     b = add(b, solids) ^ box(-1, L + 1, -20, B + 20, 0, ZT)
     # cuts
     cuts = [box(-1, W, RJY - NOTCH / 2, RJY + NOTCH / 2, PZ + T - 0.5, ZT + 1)]
@@ -171,6 +172,9 @@ def body():
     cuts += [box(s0 - 1, L + 1, KY - K["w"] / 2, KY + K["w"] / 2, KZ - 0.15, KZ + K["h"] - 0.15),
              box(s1, s0, KY - 7.6, KY + 7.6, K["z0"], K["z1"]),
              box(L - 12, s1 + 1, KY - K["lw"] / 2, KY + K["lw"] / 2, KZ - 0.1, KZ - 0.1 + K["lh"])]
+    for i in range(g["n"]):                                                         # light holes, each with its label engraved beside it
+        z = g["z"] + i * g["pitch"]; cuts.append(xcyl(L - EW - .5, L + 1, g["y"], z, g["hole"] / 2))
+        cuts.append(text_cs(g["labels"][i], g["lh"], g["ly"], z).extrude(2).rotate([90, 0, 90]).translate([L - ENG, 0, 0]))
     for x, y in BOSS:
         cuts.append(cyl(x, y, ZT - INS["depth_key" if x == BOSS[2][0] else "depth"], ZT + 1, INS["hole"] / 2))
         cuts.append(Manifold.cylinder(0.6, INS["hole"] / 2, INS["hole"] / 2 + 0.4, Q).translate([x, y, ZT - 0.5]))
@@ -238,9 +242,8 @@ def board_solids(b, part="all"):
     r = dict(pcb=[box(x0, x0 + l, y0, y0 + w, z, t)], jack=[box(x0 - b["over"], x0 - b["over"] + b["jl"], RJY - 8, RJY + 8, t, JT)],
              pins=[box(x0 + a, x0 + c, y0 + d, y0 + d + 2.54, z - b["drop"], z) for d in (0, w - 2.54)], top=[])
     for xa, xb, ya, yb, h in b["top"]:
-        if h is None:                                                                # the Nano: its board on the sockets, then its tallest header
-            r["top"] += [box(x0 + xa, x0 + xb, y0 + ya, y0 + yb, t + 11, t + 12.6), box(x0 + xa, x0 + xb, y0 + 5, y0 + 13, t + 12.6, t + 21.1)]
-        else: r["top"].append(box(x0 + xa, x0 + xb, y0 + ya, y0 + yb, t + (.01 if h > 4 else 0), t + h))
+        r["top"].append(box(x0 + xa, x0 + xb, y0 + ya, y0 + yb, t + (.01 if h > 4 else 0), t + h))
+    r["under"] = [box(x0 + xa, x0 + xb, y0 + ya, y0 + yb, z - h, z) for xa, xb, ya, yb, h in b.get("under", [])]
     return r if part == "split" else sum(r.values(), [])
 
 
@@ -253,7 +256,9 @@ def bought():
     hook = Manifold.hull_points(np.array([[x, y, zz] for y in (KY - 5, KY + 5) for x, zz in ((L - 5.2, KZ + 18.4), (L - k["catch"] + .1, KZ + 18.4), (L - k["catch"] + .1, KZ + k["hook"]))], float))
     key = [box(s, L - .1, KY - w, KY + w, KZ, KZ + k["h"]), box(L - k["l"], s, KY - k["bw"] / 2, KY + k["bw"] / 2, KZ - k["below"], KZ + 17), lug, hook,
            box(L - k["l"] + 8, L - 5.2, KY - 4.5, KY + 4.5, KZ + 17.6, KZ + 19.2)]
-    return {"RS-485 module": rs, "Jumper plugs": dup, "RJ45 keystone jack": key}
+    g = STAT; z0 = g["z"] - g["pitch"] / 2; ix = L - EW - .15
+    strip = [box(ix - g["t"], ix, g["y"] - g["w"] / 2, g["y"] + g["w"] / 2, z0, z0 + g["n"] * g["pitch"]), box(ix - g["t"] - 1.5, ix, g["y"] - 4, g["y"] + 4, z0 + g["n"] * g["pitch"], z0 + g["n"] * g["pitch"] + 3)]      # with room for its solder joints
+    return {"Status light strip": strip, "RS-485 module": rs, "Jumper plugs": dup, "RJ45 keystone jack": key}
 
 
 def usb_mesh():
@@ -303,7 +308,7 @@ def main():
     for i, a in enumerate(ks):
         for c in ks[i + 1:]:
             if {a, c} != {"RS-485 module", "Jumper plugs"}: clear(add(buy[a]), a, add(buy[c]), c)
-    for k in ("RS-485 module", "USB-C board"): drops(buy[k], k)
+    for k in ("RS-485 module", "USB-C board", "Status light strip"): drops(buy[k], k)
     clear(bl, "USB-C blank", bd, "the body"); clear(bl, "USB-C blank", ld, "the lid")
     for k, b in BOARDS.items():
         n = b["name"]; mt = mts[k]; sol = board_solids(b); u = add(sol)
@@ -327,6 +332,9 @@ def main():
     for n, y in (("front", -e["out"] / 2 - .4), ("back", B + e["out"] / 2 + .4)):
         run = lambda d, z0, z1: Manifold.batch_hull([cyl(e["x"] + t, y, z0, z1, d / 2) for t in (-e["run"] / 2, e["run"] / 2)])
         clear(run(e["head"], e["t"] + .01, H + 60), f"Mounting screw head and driver ({n} ear)", add([bd, ld]), "the case"); clear(run(e["slot"] - .02, -1, e["t"] + 1), f"Mounting slot ({n} ear)", add([bd, ld]), "everything")
+    g = STAT; st = add(buy["Status light strip"]); v = vol(st.translate([-1.5, 0, 0]), bd); rule("Status light strip cannot fall inwards", v > 5, f"{v:.0f} mm³ of lip behind it")
+    v = vol(box(L - EW - 1.9, L - EW - .2, g["y"] + g["sw"] / 2 - 10, g["y"] + g["sw"] / 2, g["z"], g["z"] + 5).translate([-1.5, 0, 0]), bd); rule("A 10 mm wide strip is held too", v > 1, f"{v:.0f} mm³ of lip behind it")
+    lt = add([xcyl(L - EW - .1, L + 5, g["y"], g["z"] + i * g["pitch"], g["hole"] / 2 - .05) for i in range(g["n"])]); clear(lt, "Light from the three LEDs", bd, "the end wall")
     cs = logo_cs(); thin = (cs - cs.offset(-.4, m3.JoinType.Round).offset(.45, m3.JoinType.Round)).area(); rule("Engraved logo strokes are at least 0.8 wide", thin < .02 * cs.area(), f"{100 * thin / cs.area():.1f} % of it is thinner")
     small = box(RX + .5, RX + 44.5, RY + .5, RY + 14.5, PZ, PZ + 1.6); under = (small.translate([0, 0, -0.2]) ^ bd).volume() / .2
     rule("The smaller 44 × 14 module still sits on the cradle", under > 25, f"{under:.0f} mm² held")
@@ -351,7 +359,7 @@ def main():
     ok = all(r[1] for r in rows)
     data = dict(version=VERSION, boards={k: dict(b, mount=mesh[f"mount-{k}"]) for k, b in BOARDS.items()}, outer=dict(l=L, w=B, h=round(H, 1), w_ears=round(B + 2 * EARS["out"], 1)),
                 inner=dict(l=round(L - W - EW, 1), w=round(B - 2 * W, 1), h=HI), walls=dict(side=W, dmx=EW, floor=FL, lid=LT), key=dict(KEY, y=KY, z=KZ, cut=K), rs=dict(RS, x=RX, y=RY, z=PZ),
-                usb=dict(USB, x=UX, yb=UYB, z=UZ, yc=UYC, zc=UZC, open=USBO), rj=dict(RJ, y=RJY, notch=NOTCH, z0=PZ + 1.1, z1=JT + .6), boss=BOSS, logo=LOGO, name=NAME, insert=INS, ears=EARS, air=AIR,
+                usb=dict(USB, x=UX, yb=UYB, z=UZ, yc=UYC, zc=UZC, open=USBO), rj=dict(RJ, y=RJY, notch=NOTCH, z0=PZ + 1.1, z1=JT + .6), boss=BOSS, status=STAT, logo=LOGO, name=NAME, insert=INS, ears=EARS, air=AIR,
                 pz=PZ, t=T, zt=ZT, mesh=mesh, fit=[dict(rule=a, ok=b, got=c) for a, b, c in rows], result="PASS" if ok else "FAIL")
     (OUT / "case.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
     (OUT / "fit-report.md").write_text(f"# ArtNet Node case v{VERSION}: fit report\n\n**{data['result']}**\n\n| Rule | Result | Measured |\n|---|---|---|\n" +
@@ -371,11 +379,12 @@ def write_glb(k, bd, ld, mt, buy, bl):
     put("case_body", tri(bd), (34, 34, 37)); put("case_lid", tri(ld), (34, 34, 37)); put("mount", tri(mt), (200, 150, 60))
     p = board_solids(b, "split"); f = b["x0"] - b["over"]
     jack = box(f - 1, f + 9, RJY - 5.9, RJY + 5.9, PZ + 4.2, PZ + 11.4) + box(f - 1, f + 9, RJY - 3, RJY + 3, PZ + 11, PZ + 13.6)
-    put("board", tri(p["pcb"][0]), (20, 24, 30) if k != "nano" else (150, 30, 30)); put("board_rj45", tri(p["jack"][0] - jack), (190, 194, 200), .8, .35)
+    put("board", tri(p["pcb"][0]), (20, 24, 30)); put("board_rj45", tri(p["jack"][0] - jack), (190, 194, 200), .8, .35)
     put("board_pins", tri(add(p["pins"])), (205, 170, 90), .6)
     if k == "p4": x, y, t = b["x0"], b["y0"], PZ + T; put("board_top", tri(add(box(x + 22.3, x + 54.5, y, y + 21, t + 12.4, t + 14), box(x + 22.6, x + 25.2, y + 3, y + 18, t, t + 12.4), box(x + 36, x + 50, y + 3, y + 16, t + 3, t + 12.4))), (28, 30, 34)); put("board_usb", tri(p["top"][2]), (190, 194, 200), .8, .35)
-    elif k == "nano": put("board_sockets", tri(add(p["top"][:2])), (30, 30, 34)); put("board_top", tri(p["top"][2]), (20, 70, 140))
     else: put("board_top", tri(add(p["top"])), (170, 174, 180), .8, .35)
+    g = STAT; put("status_strip", tri(buy["Status light strip"][0]), (24, 24, 28))
+    for i, c in enumerate(((245, 170, 40), (60, 210, 90), (60, 210, 90))): put(f"light_{g['labels'][i].lower()}", tri(xcyl(L - EW - .2, L - .3, g["y"], g["z"] + i * g["pitch"], g["hole"] / 2 - .02)), c, 0, .3)
     r = buy["RS-485 module"]; put("rs485_pcb", tri(r[0]), (25, 80, 170)); put("rs485_terminal", tri(r[1]), (70, 165, 80)); put("jumper_plugs", tri(add(buy["Jumper plugs"])), (60, 60, 66))
     hole = box(L - 9, L + 1, KY - 5.9, KY + 5.9, KZ + 2.8, KZ + 10) + box(L - 9, L + 1, KY - 3, KY + 3, KZ + 9, KZ + 12.4)
     put("dmx_rj45", tri(add(buy["RJ45 keystone jack"]) - hole), (150, 152, 158))

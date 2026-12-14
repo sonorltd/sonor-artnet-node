@@ -40,11 +40,11 @@
       ['PETG', 'PLA'].map(k => { const t = m[k].total; return tile(hm(t.seconds), `${k}: ${t.grams} g, ${t.metres} m, ${gbp(t.cost_gbp)}`); }).join('') +
       tile('1 plate', `${pb.parts.length} parts, no supports`) + tile(pb.parts_volume_cm3 + ' cm³', 'printed volume') + (poe ? tile('PoE', 'from the switch, no supply') : tile('0.3 A at 5 V', 'estimate, 1.5 W. Supply 1 A or more')) +
       tile('about £' + buy, 'bought parts, estimate') + tile('3 × M3', 'heat-set inserts and lid screws');
-    $('check').innerHTML = 'Check on your board before printing: the RJ45 height (13.5 mm) and board thickness (1.6 mm) are typical values' + { wt32: '.', p4: ', and the height of the PoE module (18 mm) is an estimate.', nano: ', and the shield size (67 × 18 mm) and the height of the Nano on it (21.1 mm) are a shop figure and an estimate.' }[b];
+    $('check').innerHTML = 'Check on your board before printing: the RJ45 height (13.5 mm) and board thickness (1.6 mm) are typical values' + { wt32: '.', p4: ', and the height of the PoE module (18 mm) is an estimate.' }[b];
     $('sheets1').innerHTML = sheet('X-01_inside-layout-and-section.svg', 'X-01 Inside, layout and section') + sheet('E-01_wiring.svg', 'E-01 Wiring');
     $('sheets2').innerHTML = sheet('G-01_general-arrangement.svg', 'G-01 General arrangement');
     $('fit').innerHTML = table(['Rule', 'Result', 'Measured'], c.fit.filter(r => !/^Mesh/.test(r.rule)).map(r => [esc(r.rule), r.ok ? '<span class="ok">PASS</span>' : 'FAIL', esc(r.got)]));
-    $('shots').innerHTML = [['network-end', 'Network and USB-C end'], ['dmx-end', 'DMX end'], ['inside-' + b, bd.name + ', lid off. The upright blocks are jumper plugs'], ['exploded', 'Lid lifted'], ['body', 'The printed body'], ['mounts', 'The three mounts: WT32, ESP32-P4 and Nano']]
+    $('shots').innerHTML = [['network-end', 'Network and USB-C end'], ['dmx-end', 'DMX end'], ['inside-' + b, bd.name + ', lid off. The upright blocks are jumper plugs'], ['exploded', 'Lid lifted'], ['body', 'The printed body'], ['mounts', 'The two mounts: WT32 and ESP32-P4']]
       .map(([f, t]) => `<figure><img src="out/render-${f}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
     $('steps').innerHTML = marked.parse(md.split('## Build\n')[1].split('\n## ')[0]);
     const pc = pb.process_changes; $('pset').textContent = `${pc.wall_loops} walls, ${pc.sparse_infill_density} ${pc.sparse_infill_pattern}, Textured PEI.`;

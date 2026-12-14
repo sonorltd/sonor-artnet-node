@@ -27,7 +27,7 @@ def load(k):
 def shot(name, pos, look=(0, 0, .018)):
     cam.location = pos; cam.rotation_euler = (Vector(look) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
     S.render.filepath = str(OUT / f"render-{name}.jpg"); bpy.ops.render.render(write_still=True)
-for k in ("wt32", "p4", "nano"):
+for k in ("wt32", "p4"):
     o = load(k)
     if k == "wt32":
         shot("dmx-end", (.25, -.20, .17)); shot("network-end", (-.26, -.20, .16))
@@ -38,10 +38,10 @@ for k in ("wt32", "p4", "nano"):
         for n, x in o.items(): x.hide_render = n != "case_body"
         shot("body", (-.11, -.20, .29), (0, 0, .015))
 for o in [o for o in bpy.data.objects if o.type == "MESH" and o.name != "Plane"]: bpy.data.objects.remove(o, do_unlink=True)
-for i, k in enumerate(("wt32", "p4", "nano")):                       # the three mounts side by side
+for i, k in enumerate(("wt32", "p4")):                       # the two mounts side by side
     old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=str(OUT / f"artnet-node-case_{k}.glb"))
     for o in [o for o in bpy.data.objects if o not in old]:
         if o.type != "MESH": continue
         if o.name.split(".")[0] != "mount": o.hide_render = True
-        else: o.location.y += (1 - i) * .036; o.location.z -= .0024
+        else: o.location.y += (.5 - i) * .036; o.location.z -= .0024
 shot("mounts", (-.17, -.19, .21), (-.010, -.011, .008))

@@ -20,7 +20,7 @@
      77.0,
      36.4
     ],
-    "volume_cm3": 50.0,
+    "volume_cm3": 50.6,
     "mesh": "PASS",
     "nonmanifold": 0,
     "watertight": true,
@@ -61,7 +61,7 @@
    }
   ],
   "pieces": 3,
-  "parts_volume_cm3": 73.9,
+  "parts_volume_cm3": 74.5,
   "materials": {
    "PLA": {
     "material": "PLA",
@@ -69,16 +69,16 @@
     "plates": [
      {
       "plate": 1,
-      "seconds": 10518,
-      "grams": 80.0,
-      "metres": 26.81,
+      "seconds": 10719,
+      "grams": 80.6,
+      "metres": 27.03,
       "cost_gbp": 0.8
      }
     ],
     "total": {
-     "seconds": 10518,
-     "grams": 80.0,
-     "metres": 26.81,
+     "seconds": 10719,
+     "grams": 80.6,
+     "metres": 27.03,
      "cost_gbp": 0.8
     },
     "prime_tower": true
@@ -89,17 +89,17 @@
     "plates": [
      {
       "plate": 1,
-      "seconds": 10887,
-      "grams": 80.0,
-      "metres": 25.99,
-      "cost_gbp": 0.58
+      "seconds": 11029,
+      "grams": 80.7,
+      "metres": 26.21,
+      "cost_gbp": 0.59
      }
     ],
     "total": {
-     "seconds": 10887,
-     "grams": 80.0,
-     "metres": 25.99,
-     "cost_gbp": 0.58
+     "seconds": 11029,
+     "grams": 80.7,
+     "metres": 26.21,
+     "cost_gbp": 0.59
     },
     "prime_tower": true
    }
@@ -127,7 +127,7 @@
      77.0,
      36.4
     ],
-    "volume_cm3": 50.0,
+    "volume_cm3": 50.6,
     "mesh": "PASS",
     "nonmanifold": 0,
     "watertight": true,
@@ -159,7 +159,7 @@
      25.8,
      33.7
     ],
-    "volume_cm3": 4.9,
+    "volume_cm3": 4.6,
     "mesh": "PASS",
     "nonmanifold": 0,
     "watertight": true,
@@ -184,7 +184,7 @@
    }
   ],
   "pieces": 4,
-  "parts_volume_cm3": 74.7,
+  "parts_volume_cm3": 75.0,
   "materials": {
    "PLA": {
     "material": "PLA",
@@ -192,16 +192,16 @@
     "plates": [
      {
       "plate": 1,
-      "seconds": 10583,
-      "grams": 80.9,
-      "metres": 27.12,
+      "seconds": 10766,
+      "grams": 81.2,
+      "metres": 27.24,
       "cost_gbp": 0.81
      }
     ],
     "total": {
-     "seconds": 10583,
-     "grams": 80.9,
-     "metres": 27.12,
+     "seconds": 10766,
+     "grams": 81.2,
+     "metres": 27.24,
      "cost_gbp": 0.81
     },
     "prime_tower": true
@@ -212,124 +212,17 @@
     "plates": [
      {
       "plate": 1,
-      "seconds": 10937,
-      "grams": 81.0,
-      "metres": 26.3,
+      "seconds": 11077,
+      "grams": 81.3,
+      "metres": 26.41,
       "cost_gbp": 0.59
      }
     ],
     "total": {
-     "seconds": 10937,
-     "grams": 81.0,
-     "metres": 26.3,
+     "seconds": 11077,
+     "grams": 81.3,
+     "metres": 26.41,
      "cost_gbp": 0.59
-    },
-    "prime_tower": true
-   }
-  },
-  "notes": []
- },
- "nano": {
-  "name": "artnet-node-case_nano",
-  "slicer": "Bambu Studio CLI 2.9.2",
-  "printer": "Bambu Lab P2S 0.4 nozzle",
-  "plate": "Textured PEI",
-  "process": "0.20mm Standard @BBL P2S",
-  "process_changes": {
-   "wall_loops": "4",
-   "sparse_infill_density": "40%",
-   "sparse_infill_pattern": "gyroid"
-  },
-  "parts": [
-   {
-    "name": "AN-P01 case body",
-    "source": "case/out/artnet-node-case_body.stl",
-    "qty": 1,
-    "size_mm": [
-     114.0,
-     77.0,
-     36.4
-    ],
-    "volume_cm3": 50.0,
-    "mesh": "PASS",
-    "nonmanifold": 0,
-    "watertight": true,
-    "slivers": 0,
-    "bodies": 1
-   },
-   {
-    "name": "AN-P02 case lid",
-    "source": "case/out/artnet-node-case_lid.stl",
-    "qty": 1,
-    "size_mm": [
-     114.0,
-     53.0,
-     13.4
-    ],
-    "volume_cm3": 19.0,
-    "mesh": "PASS",
-    "nonmanifold": 0,
-    "watertight": true,
-    "slivers": 0,
-    "bodies": 1
-   },
-   {
-    "name": "AN-P05 mount, Nano + ENC28J60",
-    "source": "case/out/artnet-node-case_mount-nano.stl",
-    "qty": 1,
-    "size_mm": [
-     86.3,
-     25.8,
-     33.7
-    ],
-    "volume_cm3": 5.1,
-    "mesh": "PASS",
-    "nonmanifold": 0,
-    "watertight": true,
-    "slivers": 0,
-    "bodies": 1
-   }
-  ],
-  "pieces": 3,
-  "parts_volume_cm3": 74.1,
-  "materials": {
-   "PLA": {
-    "material": "PLA",
-    "gbp_per_kg": 9.98,
-    "plates": [
-     {
-      "plate": 1,
-      "seconds": 10452,
-      "grams": 80.0,
-      "metres": 26.83,
-      "cost_gbp": 0.8
-     }
-    ],
-    "total": {
-     "seconds": 10452,
-     "grams": 80.0,
-     "metres": 26.83,
-     "cost_gbp": 0.8
-    },
-    "prime_tower": true
-   },
-   "PETG": {
-    "material": "PETG",
-    "gbp_per_kg": 7.27,
-    "plates": [
-     {
-      "plate": 1,
-      "seconds": 10819,
-      "grams": 80.1,
-      "metres": 26.02,
-      "cost_gbp": 0.58
-     }
-    ],
-    "total": {
-     "seconds": 10819,
-     "grams": 80.1,
-     "metres": 26.02,
-     "cost_gbp": 0.58
     },
     "prime_tower": true
    }
