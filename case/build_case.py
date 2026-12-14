@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ArtNet Node case v2.2.0: one printed case and lid for every shipped node board, a drop-in mount per board, RJ45 in and RJ45 out.
+"""ArtNet Node case v2.3.0: one printed case and lid for every shipped node board, a drop-in mount per board, RJ45 in and RJ45 out.
 
     uv run --with trimesh --with numpy --with scipy --with networkx --with manifold3d --with shapely --with mapbox-earcut \
            --with matplotlib python -I case/build_case.py
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np, trimesh, manifold3d as m3
 from manifold3d import Manifold, CrossSection
 
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 HERE = Path(__file__).resolve().parent; OUT = HERE / "out"; OUT.mkdir(exist_ok=True)
 Q = 72                                                # facets on every circle
 
@@ -62,7 +62,8 @@ BR = 4.2
 ENG = 0.6                                             # depth of everything engraved in the lid
 LOGO = dict(h=17.0, x=L / 2, y=30.8, deep=ENG)        # Sonor logo and wordmark, one, engraved in the lid
 NAME = dict(h=3.6, x=L / 2, y=15.4)
-EARS = dict(x=57.0, l=24.0, out=12.0, t=3.2, slot=4.5, run=7.0)
+EARS = dict(x=57.0, l=24.0, out=12.0, t=3.2, slot=4.5, run=7.0, head=9.5)      # head = widest screw head or washer
+AIR = dict(x=[EARS['x'] + s * (EARS['l'] / 2 + 4.9 + i * 4) for s in (-1, 1) for i in range(4)], w=1.8, z0=5.2, z1=11.2)   # low air slots, four each side of the ear
 
 
 def box(x0, x1, y0, y1, z0, z1): return Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, y0, z0])
@@ -173,7 +174,7 @@ def body():
     for x, y in BOSS:
         cuts.append(cyl(x, y, ZT - INS["depth_key" if x == BOSS[2][0] else "depth"], ZT + 1, INS["hole"] / 2))
         cuts.append(Manifold.cylinder(0.6, INS["hole"] / 2, INS["hole"] / 2 + 0.4, Q).translate([x, y, ZT - 0.5]))
-    for i in range(8): cuts.append(box(21 + i * 4, 22.8 + i * 4, -1, W + 1, 5.2, 11.2))                  # low air inlets
+    cuts += [box(x - AIR['w'] / 2, x + AIR['w'] / 2, -1, W + 1, AIR['z0'], AIR['z1']) for x in AIR['x']]
     return b - add(cuts)
 
 
@@ -319,6 +320,13 @@ def main():
     lc = logo_cs().translate([LOGO["x"], LOGO["y"]]); lb = lc.bounds(); near = min(math.hypot(max(lb[0] - x, 0, x - lb[2]), max(lb[1] - y, 0, y - lb[3])) - 3.4 for x, y in BOSS)
     rule("Engraved logo clear of the lid screws and edges", near >= 5 and min(lb[0], lb[1], L - lb[2], B - lb[3]) >= 8, f"{near:.1f} mm from the nearest screw head")
     rule("Lid closed: no openings but the three screw holes", abs((ld ^ box(W + 10.5, L - 15, W + 2, B - W - 2, ZT + .01, H - ENG - .01)).volume() / ((L - 15 - W - 10.5) * (B - 2 * W - 4) * (LT - ENG - .02)) - 1) < 1e-6, f"{LT - ENG:.1f} mm left under the engraving")
+    e = EARS; gap = min(abs(x - e["x"]) - AIR["w"] / 2 - e["l"] / 2 for x in AIR["x"]); rule("Air slots clear of the mounting ears", gap >= 3, f"{gap:.1f} mm")
+    air = add([box(x - AIR["w"] / 2, x + AIR["w"] / 2, -e["out"], W, AIR["z0"], AIR["z1"]) for x in AIR["x"]]); clear(air, "Air slots", bd, "the body, from outside in")
+    for k, b in BOARDS.items():
+        a = add([box(x - AIR["w"] / 2, x + AIR["w"] / 2, W, W + 3, AIR["z0"], AIR["z1"]) for x in AIR["x"]]); f = 1 - vol(a, mts[k]) / a.volume(); rule(f"{b['name']}: air slots open behind the wall", f >= .5, f"{100 * f:.0f} % open")
+    for n, y in (("front", -e["out"] / 2 - .4), ("back", B + e["out"] / 2 + .4)):
+        run = lambda d, z0, z1: Manifold.batch_hull([cyl(e["x"] + t, y, z0, z1, d / 2) for t in (-e["run"] / 2, e["run"] / 2)])
+        clear(run(e["head"], e["t"] + .01, H + 60), f"Mounting screw head and driver ({n} ear)", add([bd, ld]), "the case"); clear(run(e["slot"] - .02, -1, e["t"] + 1), f"Mounting slot ({n} ear)", add([bd, ld]), "everything")
     cs = logo_cs(); thin = (cs - cs.offset(-.4, m3.JoinType.Round).offset(.45, m3.JoinType.Round)).area(); rule("Engraved logo strokes are at least 0.8 wide", thin < .02 * cs.area(), f"{100 * thin / cs.area():.1f} % of it is thinner")
     small = box(RX + .5, RX + 44.5, RY + .5, RY + 14.5, PZ, PZ + 1.6); under = (small.translate([0, 0, -0.2]) ^ bd).volume() / .2
     rule("The smaller 44 × 14 module still sits on the cradle", under > 25, f"{under:.0f} mm² held")
@@ -343,7 +351,7 @@ def main():
     ok = all(r[1] for r in rows)
     data = dict(version=VERSION, boards={k: dict(b, mount=mesh[f"mount-{k}"]) for k, b in BOARDS.items()}, outer=dict(l=L, w=B, h=round(H, 1), w_ears=round(B + 2 * EARS["out"], 1)),
                 inner=dict(l=round(L - W - EW, 1), w=round(B - 2 * W, 1), h=HI), walls=dict(side=W, dmx=EW, floor=FL, lid=LT), key=dict(KEY, y=KY, z=KZ, cut=K), rs=dict(RS, x=RX, y=RY, z=PZ),
-                usb=dict(USB, x=UX, yb=UYB, z=UZ, yc=UYC, zc=UZC, open=USBO), rj=dict(RJ, y=RJY, notch=NOTCH, z0=PZ + 1.1, z1=JT + .6), boss=BOSS, logo=LOGO, name=NAME, insert=INS, ears=EARS,
+                usb=dict(USB, x=UX, yb=UYB, z=UZ, yc=UYC, zc=UZC, open=USBO), rj=dict(RJ, y=RJY, notch=NOTCH, z0=PZ + 1.1, z1=JT + .6), boss=BOSS, logo=LOGO, name=NAME, insert=INS, ears=EARS, air=AIR,
                 pz=PZ, t=T, zt=ZT, mesh=mesh, fit=[dict(rule=a, ok=b, got=c) for a, b, c in rows], result="PASS" if ok else "FAIL")
     (OUT / "case.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
     (OUT / "fit-report.md").write_text(f"# ArtNet Node case v{VERSION}: fit report\n\n**{data['result']}**\n\n| Rule | Result | Measured |\n|---|---|---|\n" +

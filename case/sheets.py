@@ -55,9 +55,11 @@ def general():
     sy = plan(0, -E)[1] + 100 + H * K
     side = lambda x, z: (ox + x * K, sy - z * K)
     s += [path(view(b, "side"), side, SH.FRAME), rect(side, 0, C.ZT, L, H, SH.TX2, SH.BOX)]
-    for i in range(8): s.append(rect(side, 21 + 4 * i, 5.2, 22.8 + 4 * i, 11.2, SH.TX2, SH.BG, .8))
+    a, e = C.AIR, C.EARS; s += [rect(side, x - a["w"] / 2, a["z0"], x + a["w"] / 2, a["z1"], SH.TX2, SH.BG, .8) for x in a["x"]]
+    x0, x1 = e["x"] - e["l"] / 2, e["x"] + e["l"] / 2; s.append(rect(side, x0, 0, x1, e["t"], SH.TX2, SH.FRAME)); s += [rect(side, x, e["t"], x + 1.68, 10, SH.TX2, SH.FRAME, .8) for x in (x0 + .4, x1 - 2.08)]
+    s.append(SH.dim_h(side(x0, 0)[0], side(x1, 0)[0], side(0, 0)[1] + 18, f"ear {e['l']:g}", ext_from=side(0, 0)[1]))
     s.append(SH.dim_v(side(0, 0)[0] - 18, side(0, H)[1], side(0, 0)[1], f"{H:.1f}", ext_from=side(0, 0)[0]))
-    s.append(lab(side(L / 2, 0)[0], side(0, 0)[1] + 34, "SIDE", "h"))
+    s.append(lab(side(L / 2, 0)[0], side(0, 0)[1] + 44, "SIDE", "h"))
     ex = plan(L, 0)[0] + 270
     def end(name, y0, flip, draw):
         t = (lambda y, z: (ex + (E + (B - y if flip else y)) * K, y0 - z * K))

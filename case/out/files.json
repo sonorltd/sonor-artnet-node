@@ -1,8 +1,8 @@
 [
  {
   "path": "build_case.py",
-  "bytes": 29064,
-  "sha": "50d2d5bac59cbce7"
+  "bytes": 30305,
+  "sha": "b3a74ae9c4ac9514"
  },
  {
   "path": "out/artnet-node-case_blank.stl",
@@ -11,8 +11,8 @@
  },
  {
   "path": "out/artnet-node-case_body.stl",
-  "bytes": 430684,
-  "sha": "02ce62d9771109ae"
+  "bytes": 430284,
+  "sha": "37aa5c8e78180548"
  },
  {
   "path": "out/artnet-node-case_lid.stl",
@@ -36,72 +36,72 @@
  },
  {
   "path": "out/artnet-node-case_nano.glb",
-  "bytes": 1346224,
-  "sha": "750ec35135736858"
+  "bytes": 1345840,
+  "sha": "e0e9ca81171003c6"
  },
  {
   "path": "out/artnet-node-case_nano_PETG.3mf",
-  "bytes": 208293,
-  "sha": "cc383c466b95f2a8"
+  "bytes": 208129,
+  "sha": "1851c2bdd310faa3"
  },
  {
   "path": "out/artnet-node-case_nano_PLA.3mf",
-  "bytes": 208299,
-  "sha": "1071c2d0fbb718ed"
+  "bytes": 208133,
+  "sha": "742a299528a8b0af"
  },
  {
   "path": "out/artnet-node-case_p4.glb",
-  "bytes": 881084,
-  "sha": "17a327d8a3a59ae2"
+  "bytes": 880700,
+  "sha": "826a24ed56f82a0f"
  },
  {
   "path": "out/artnet-node-case_p4_PETG.3mf",
-  "bytes": 210934,
-  "sha": "39b2f4ef40389980"
+  "bytes": 210779,
+  "sha": "bbb4d34c8901309b"
  },
  {
   "path": "out/artnet-node-case_p4_PLA.3mf",
-  "bytes": 210938,
-  "sha": "3fcae686b00d60dd"
+  "bytes": 210786,
+  "sha": "78985ac65ab86b94"
  },
  {
   "path": "out/artnet-node-case_wt32.glb",
-  "bytes": 1347892,
-  "sha": "885d211f4017b6d3"
+  "bytes": 1347508,
+  "sha": "ff997b6d5aa02691"
  },
  {
   "path": "out/artnet-node-case_wt32_PETG.3mf",
-  "bytes": 209472,
-  "sha": "93b21cb93455e1de"
+  "bytes": 209298,
+  "sha": "0ea503fd588a081e"
  },
  {
   "path": "out/artnet-node-case_wt32_PLA.3mf",
-  "bytes": 209477,
-  "sha": "8dc95a4cc9e6710f"
+  "bytes": 209308,
+  "sha": "834f84ed44681bd5"
  },
  {
   "path": "out/fit-report.md",
-  "bytes": 6547,
-  "sha": "bcbf2d1c0c5d68c6"
+  "bytes": 7255,
+  "sha": "2b67bcac7de6f7d8"
  },
  {
   "path": "out/sheets/E-01_wiring.svg",
   "bytes": 16919,
-  "sha": "7bd70c20295455e4"
+  "sha": "83d607582aa57587"
  },
  {
   "path": "out/sheets/G-01_general-arrangement.svg",
-  "bytes": 38250,
-  "sha": "862910c431a858b7"
+  "bytes": 39030,
+  "sha": "ef2808234694918b"
  },
  {
   "path": "out/sheets/X-01_inside-layout-and-section.svg",
-  "bytes": 68811,
-  "sha": "a542a16cbf75afdc"
+  "bytes": 68819,
+  "sha": "fd380248a8441a8b"
  },
  {
   "path": "sheets.py",
-  "bytes": 16115,
-  "sha": "5fe29e627a033fbb"
+  "bytes": 16471,
+  "sha": "b1de5fd7be0288b3"
  }
 ]
