@@ -1,4 +1,4 @@
-# ArtNet Node case v2.1.0: fit report
+# ArtNet Node case v2.2.0: fit report
 
 **PASS**
 
@@ -67,8 +67,9 @@
 | Arduino Nano + ENC28J60 shield: board sits on its shelves | PASS | 126 mm² held |
 | Arduino Nano + ENC28J60 shield: lips stop the back edge lifting | PASS | caught within 1.2 mm |
 | Arduino Nano + ENC28J60 shield: RJ45 reachable from outside | PASS | 2.7 mm inside the face |
-| Raised logo clear of the ears, air inlets and lid line | PASS | 4.3 mm above the inlets, 3.9 below the lid |
-| Raised logo strokes are at least 0.8 wide | PASS | 0.3 % of it is thinner |
+| Engraved logo clear of the lid screws and edges | PASS | 17.1 mm from the nearest screw head |
+| Lid closed: no openings but the three screw holes | PASS | 2.2 mm left under the engraving |
+| Engraved logo strokes are at least 0.8 wide | PASS | 0.3 % of it is thinner |
 | The smaller 44 × 14 module still sits on the cradle | PASS | 104 mm² held |
 | USB-C plug moulding (12.35 × 6.5 maximum) passes the opening | PASS | 13.4 × 7.6 opening |
 | Keystone jack is held when a plug is pushed in | PASS | 21 mm³ of hook behind the ledge |

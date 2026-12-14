@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ArtNet Node case v2.1.0: one printed case and lid for every shipped node board, a drop-in mount per board, RJ45 in and RJ45 out.
+"""ArtNet Node case v2.2.0: one printed case and lid for every shipped node board, a drop-in mount per board, RJ45 in and RJ45 out.
 
     uv run --with trimesh --with numpy --with scipy --with networkx --with manifold3d --with shapely --with mapbox-earcut \
            --with matplotlib python -I case/build_case.py
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np, trimesh, manifold3d as m3
 from manifold3d import Manifold, CrossSection
 
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 HERE = Path(__file__).resolve().parent; OUT = HERE / "out"; OUT.mkdir(exist_ok=True)
 Q = 72                                                # facets on every circle
 
@@ -59,7 +59,9 @@ USBO = (7.6, 13.4)                                    # opening for the plug's m
 UYC = UYB - (USB["t"] + USB["h"]) / 2
 BOSS = [(W + 4.2, W + 0.4 + 25.32 + 0.4 + 4.2), (L - EW - 4.0, W + 4.0), (L - 4.9, B - W - 4.0)]
 BR = 4.2
-LOGO = dict(h=17.0, x=L / 2, z=24.0, out=0.6)           # Sonor logo and wordmark, raised on both long sides
+ENG = 0.6                                             # depth of everything engraved in the lid
+LOGO = dict(h=17.0, x=L / 2, y=30.8, deep=ENG)        # Sonor logo and wordmark, one, engraved in the lid
+NAME = dict(h=3.6, x=L / 2, y=15.4)
 EARS = dict(x=57.0, l=24.0, out=12.0, t=3.2, slot=4.5, run=7.0)
 
 
@@ -119,12 +121,6 @@ def logo_cs():
     return CrossSection.even_odd([[((x - vb[0] - vb[2] / 2) * k, -(y - vb[1] - vb[3] / 2) * k) for x, y in q] for q in loops]).simplify(.02)
 
 
-def logos():
-    """Both raised logos, each reading left to right from outside, sunk 0.4 into the wall so they join it."""
-    g = LOGO; s = logo_cs().extrude(g["out"] + .4).rotate([90, 0, 0])                                  # front faces -y
-    return [s.translate([g["x"], .4, g["z"]]), s.rotate([0, 0, 180]).translate([g["x"], B - .4, g["z"]])]
-
-
 # ---------------------------------------------------------------- printed parts
 def body():
     outer = rrect(0, L, 0, B, R)
@@ -178,7 +174,7 @@ def body():
         cuts.append(cyl(x, y, ZT - INS["depth_key" if x == BOSS[2][0] else "depth"], ZT + 1, INS["hole"] / 2))
         cuts.append(Manifold.cylinder(0.6, INS["hole"] / 2, INS["hole"] / 2 + 0.4, Q).translate([x, y, ZT - 0.5]))
     for i in range(8): cuts.append(box(21 + i * 4, 22.8 + i * 4, -1, W + 1, 5.2, 11.2))                  # low air inlets
-    return add(b - add(cuts), logos())
+    return b - add(cuts)
 
 
 def mount(b):
@@ -229,11 +225,9 @@ def lid():
     cuts = []
     for x, y in BOSS:
         cuts += [cyl(x, y, ZT - 5, H + 1, 1.7), Manifold.cylinder(1.9, 1.5, 3.4, Q).translate([x, y, H - 1.9]), cyl(x, y, H - 0.001, H + 1, 3.4)]
-    for i in range(8):                                                              # warm air out, and the board's lights show through
-        cuts.append(rrect(30 + i * 4, 31.8 + i * 4, RJY - 8, RJY + 8, 0.85).extrude(LT + 5).translate([0, 0, ZT - 1]))
     eng = [text_cs("NETWORK", 3.2, 7.2, RJY, -90), text_cs("5 V", 3.2, 7.2, 44.3, -90), text_cs("DMX OUT", 3.2, L - 13.4, KY, 90),
-           text_cs("ART-NET NODE", 3.6, 78, B / 2, 90)]
-    cuts += [c.extrude(2).translate([0, 0, H - 0.6]) for c in eng]
+           text_cs("ART-NET NODE", NAME["h"], NAME["x"], NAME["y"]), logo_cs().translate([LOGO["x"], LOGO["y"]])]
+    cuts += [c.extrude(2).translate([0, 0, H - ENG]) for c in eng]
     return p - add(cuts)
 
 
@@ -322,9 +316,10 @@ def main():
         held = (add(board_solids(b, "split")["pcb"]).translate([0, 0, -.2]) ^ mt).volume() / .2; rule(f"{n}: board sits on its shelves", held > 30, f"{held:.0f} mm² held")
         lift = (add(board_solids(b, "split")["pcb"]).translate([b["slack"], 0, 1.2]) ^ mt).volume(); rule(f"{n}: lips stop the back edge lifting", lift > .1, "caught within 1.2 mm")
         rec = b["x0"] - b["over"]; rule(f"{n}: RJ45 reachable from outside", -.3 <= rec <= W + .4, f"{rec:.1f} mm inside the face")
-    lg = add(logos()); z0, z1 = lg.bounding_box()[2], lg.bounding_box()[5]
-    rule("Raised logo clear of the ears, air inlets and lid line", z0 >= 12.5 and z1 <= ZT - 1.5, f"{z0 - 11.2:.1f} mm above the inlets, {ZT - z1:.1f} below the lid")
-    cs = logo_cs(); thin = (cs - cs.offset(-.4, m3.JoinType.Round).offset(.45, m3.JoinType.Round)).area(); rule("Raised logo strokes are at least 0.8 wide", thin < .02 * cs.area(), f"{100 * thin / cs.area():.1f} % of it is thinner")
+    lc = logo_cs().translate([LOGO["x"], LOGO["y"]]); lb = lc.bounds(); near = min(math.hypot(max(lb[0] - x, 0, x - lb[2]), max(lb[1] - y, 0, y - lb[3])) - 3.4 for x, y in BOSS)
+    rule("Engraved logo clear of the lid screws and edges", near >= 5 and min(lb[0], lb[1], L - lb[2], B - lb[3]) >= 8, f"{near:.1f} mm from the nearest screw head")
+    rule("Lid closed: no openings but the three screw holes", abs((ld ^ box(W + 10.5, L - 15, W + 2, B - W - 2, ZT + .01, H - ENG - .01)).volume() / ((L - 15 - W - 10.5) * (B - 2 * W - 4) * (LT - ENG - .02)) - 1) < 1e-6, f"{LT - ENG:.1f} mm left under the engraving")
+    cs = logo_cs(); thin = (cs - cs.offset(-.4, m3.JoinType.Round).offset(.45, m3.JoinType.Round)).area(); rule("Engraved logo strokes are at least 0.8 wide", thin < .02 * cs.area(), f"{100 * thin / cs.area():.1f} % of it is thinner")
     small = box(RX + .5, RX + 44.5, RY + .5, RY + 14.5, PZ, PZ + 1.6); under = (small.translate([0, 0, -0.2]) ^ bd).volume() / .2
     rule("The smaller 44 × 14 module still sits on the cradle", under > 25, f"{under:.0f} mm² held")
     rule("USB-C plug moulding (12.35 × 6.5 maximum) passes the opening", USBO[1] - 12.35 >= .8 and USBO[0] - 6.5 >= .8, f"{USBO[1]} × {USBO[0]} opening")
@@ -348,7 +343,7 @@ def main():
     ok = all(r[1] for r in rows)
     data = dict(version=VERSION, boards={k: dict(b, mount=mesh[f"mount-{k}"]) for k, b in BOARDS.items()}, outer=dict(l=L, w=B, h=round(H, 1), w_ears=round(B + 2 * EARS["out"], 1)),
                 inner=dict(l=round(L - W - EW, 1), w=round(B - 2 * W, 1), h=HI), walls=dict(side=W, dmx=EW, floor=FL, lid=LT), key=dict(KEY, y=KY, z=KZ, cut=K), rs=dict(RS, x=RX, y=RY, z=PZ),
-                usb=dict(USB, x=UX, yb=UYB, z=UZ, yc=UYC, zc=UZC, open=USBO), rj=dict(RJ, y=RJY, notch=NOTCH, z0=PZ + 1.1, z1=JT + .6), boss=BOSS, logo=LOGO, insert=INS, ears=EARS,
+                usb=dict(USB, x=UX, yb=UYB, z=UZ, yc=UYC, zc=UZC, open=USBO), rj=dict(RJ, y=RJY, notch=NOTCH, z0=PZ + 1.1, z1=JT + .6), boss=BOSS, logo=LOGO, name=NAME, insert=INS, ears=EARS,
                 pz=PZ, t=T, zt=ZT, mesh=mesh, fit=[dict(rule=a, ok=b, got=c) for a, b, c in rows], result="PASS" if ok else "FAIL")
     (OUT / "case.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
     (OUT / "fit-report.md").write_text(f"# ArtNet Node case v{VERSION}: fit report\n\n**{data['result']}**\n\n| Rule | Result | Measured |\n|---|---|---|\n" +
