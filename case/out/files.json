@@ -1,0 +1,107 @@
+[
+ {
+  "path": "build_case.py",
+  "bytes": 29114,
+  "sha": "2093f7a42d9b6faa"
+ },
+ {
+  "path": "out/artnet-node-case_blank.stl",
+  "bytes": 13884,
+  "sha": "b34d04bcab8deb93"
+ },
+ {
+  "path": "out/artnet-node-case_body.stl",
+  "bytes": 596484,
+  "sha": "2169ef0bce7ff1c4"
+ },
+ {
+  "path": "out/artnet-node-case_lid.stl",
+  "bytes": 431184,
+  "sha": "145b70cf4b2df72e"
+ },
+ {
+  "path": "out/artnet-node-case_mount-nano.stl",
+  "bytes": 14384,
+  "sha": "3ba17894e42e901a"
+ },
+ {
+  "path": "out/artnet-node-case_mount-p4.stl",
+  "bytes": 16084,
+  "sha": "15c6d8dcfb4690fa"
+ },
+ {
+  "path": "out/artnet-node-case_mount-wt32.stl",
+  "bytes": 17684,
+  "sha": "cf5ca8fd3e09efa1"
+ },
+ {
+  "path": "out/artnet-node-case_nano.glb",
+  "bytes": 1544288,
+  "sha": "5efc9c43dee4640a"
+ },
+ {
+  "path": "out/artnet-node-case_nano_PETG.3mf",
+  "bytes": 250647,
+  "sha": "efdefe4af9460f98"
+ },
+ {
+  "path": "out/artnet-node-case_nano_PLA.3mf",
+  "bytes": 250654,
+  "sha": "90aaa27c0276f292"
+ },
+ {
+  "path": "out/artnet-node-case_p4.glb",
+  "bytes": 1079148,
+  "sha": "e97c3b5005acced7"
+ },
+ {
+  "path": "out/artnet-node-case_p4_PETG.3mf",
+  "bytes": 253138,
+  "sha": "850acdb36dc88e3d"
+ },
+ {
+  "path": "out/artnet-node-case_p4_PLA.3mf",
+  "bytes": 253144,
+  "sha": "98df4713f2d62459"
+ },
+ {
+  "path": "out/artnet-node-case_wt32.glb",
+  "bytes": 1545952,
+  "sha": "d1c28b5ab7dca673"
+ },
+ {
+  "path": "out/artnet-node-case_wt32_PETG.3mf",
+  "bytes": 251825,
+  "sha": "bcd5feeb91adca4c"
+ },
+ {
+  "path": "out/artnet-node-case_wt32_PLA.3mf",
+  "bytes": 251830,
+  "sha": "234ece04a80d12df"
+ },
+ {
+  "path": "out/fit-report.md",
+  "bytes": 6464,
+  "sha": "3b44b51e404ef2d5"
+ },
+ {
+  "path": "out/sheets/E-01_wiring.svg",
+  "bytes": 16919,
+  "sha": "77c024bae2a863ce"
+ },
+ {
+  "path": "out/sheets/G-01_general-arrangement.svg",
+  "bytes": 48854,
+  "sha": "5dae936b2922c80a"
+ },
+ {
+  "path": "out/sheets/X-01_inside-layout-and-section.svg",
+  "bytes": 75234,
+  "sha": "ce8a7106725e3548"
+ },
+ {
+  "path": "sheets.py",
+  "bytes": 16077,
+  "sha": "82e3c037febadbb3"
+ }
+]

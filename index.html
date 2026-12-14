@@ -103,6 +103,7 @@
   <button class="tab" data-view="preview" role="tab"><span class="pn">2</span> Node web page preview</button>
   <button class="tab" data-view="about" role="tab"><span class="pn">3</span> Limits &amp; notes</button>
   <button class="tab" data-view="c4" role="tab"><span class="pn">4</span> Control4 driver</button>
+  <a class="tab" href="case/" style="text-decoration:none"><span class="pn">5</span> Printed case</a>
 </nav>
 
 <div class="wrap">
@@ -440,8 +441,8 @@ function renderSetup(b) {
 }
 
 // ─────────────────────────── tabs + node page preview ───────────────────────────
-document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
-  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+document.querySelectorAll('.tab[data-view]').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.tab[data-view]').forEach(x => x.classList.toggle('on', x === t));
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + t.dataset.view));
   if (t.dataset.view === 'preview') renderPreview();
   window.scrollTo({ top: 0 });
