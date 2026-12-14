@@ -32,6 +32,11 @@ BOARDS=(
 )
 ONLY="${1:-}"
 
+# What the status lights show is plain C++ (sonor-artnet-node/status_rules.h): test it on this machine first.
+if command -v c++ >/dev/null; then
+  c++ -std=c++17 -o "${TMPDIR:-/tmp}/sonor-status-rules" test/status_rules_test.cpp && "${TMPDIR:-/tmp}/sonor-status-rules" || { echo "✗ test/status_rules_test.cpp failed: not building"; exit 1; }
+fi
+
 # web/node-page.html is the single source for the on-node page (ESP builds) AND the Pages preview tab.
 python3 - <<'PY'
 tpl = open('web/node-page.html').read().replace('/*SCHEMATIC_JS*/', open('web/schematic.js').read())
