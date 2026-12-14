@@ -3,3 +3,4 @@
 *.map
 sonor-artnet-node/build/
 _to_delete/
+__pycache__/
